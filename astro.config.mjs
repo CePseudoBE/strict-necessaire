@@ -2,9 +2,8 @@
 import { defineConfig, fontProviders } from "astro/config";
 
 export default defineConfig({
-  // Adresse GitHub Pages. Avec un domaine personnalisé : le mettre dans site et supprimer base.
-  site: "https://cepseudobe.github.io",
-  base: "/strict-necessaire",
+  // Domaine personnalisé (DNS chez Hostinger : 4 enregistrements A vers GitHub Pages + CNAME www).
+  site: "https://artemis-tech.be",
   build: {
     inlineStylesheets: "always",
   },
