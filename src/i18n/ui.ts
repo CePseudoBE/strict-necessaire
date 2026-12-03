@@ -110,6 +110,13 @@ const fr = {
         alt: "Dossier vert marqué d'un tampon violet.",
       },
     ],
+    videoTitle: "La démo en 1 min 40",
+    videoLabel: "Vidéo de démonstration d'Artemis, sans son.",
+    videoFallback: "Votre navigateur ne lit pas la vidéo.",
+    videoDownload: "Télécharger la vidéo",
+    dataTitle: "Vos documents",
+    dataText:
+      "Vos fichiers restent stockés chez vous. Seul le contenu à analyser est envoyé au modèle d'IA, et il ne sert pas à entraîner des modèles.",
     viewpointLabel: "Choisir votre point de vue",
     viewpoints: [
       {
@@ -159,7 +166,7 @@ const fr = {
       {
         role: "Backend et infrastructure",
         name: "Axel Hoffmann",
-        bio: "Ingénieur backend. Rust et TypeScript en production, hébergement et sécurité compris. Il fait en sorte que l'outil tourne, tienne la charge et que vos fichiers restent stockés chez vous. Seul le contenu à analyser passe par l'API Claude d'Anthropic, qui ne s'en sert pas pour entraîner ses modèles.",
+        bio: "Ingénieur backend. Rust et TypeScript en production, hébergement et sécurité compris. Il fait en sorte que l'outil tourne et tienne la charge.",
       },
       {
         role: "Intelligence artificielle",
@@ -177,6 +184,21 @@ const fr = {
     selected: "Adresse sélectionnée",
   },
   footer: "Le Strict Nécessaire · Bruxelles · première version du site",
+  legal: {
+    link: "Mentions légales et confidentialité",
+    title: "Mentions légales et confidentialité",
+    editorTitle: "Qui édite ce site",
+    editor:
+      "Ce site est édité par Axel Hoffmann et Ilias Ibishev, à Bruxelles. Il n'y a pas encore de société.",
+    contactLabel: "Contact :",
+    privacyTitle: "Vos données sur ce site",
+    privacy:
+      "Ce site ne dépose aucun cookie et ne contient ni formulaire ni outil de mesure d'audience. Si vous nous écrivez, votre message sert uniquement à vous répondre.",
+    documentsTitle: "Vos documents dans Artemis",
+    documents:
+      "Vos fichiers restent stockés chez vous. Seul le contenu à analyser est envoyé au modèle d'IA, et il ne sert pas à entraîner des modèles.",
+    back: "Retour à l'accueil",
+  },
   notFound: {
     title: "Page introuvable",
     text: "Cette page n'existe pas, ou plus.",
@@ -292,6 +314,13 @@ const en: typeof fr = {
         alt: "Green folder marked with a purple stamp.",
       },
     ],
+    videoTitle: "The demo in 1 min 40",
+    videoLabel: "Artemis demo video, no sound.",
+    videoFallback: "Your browser can't play this video.",
+    videoDownload: "Download the video",
+    dataTitle: "Your documents",
+    dataText:
+      "Your files stay stored on your side. Only the content to be analysed is sent to the AI model, and it isn't used to train models.",
     viewpointLabel: "Choose your point of view",
     viewpoints: [
       {
@@ -341,7 +370,7 @@ const en: typeof fr = {
       {
         role: "Backend and infrastructure",
         name: "Axel Hoffmann",
-        bio: "Backend engineer. Rust and TypeScript in production, hosting and security included. Makes sure the tool runs, handles the load and keeps your files stored on your side. Only the content to be analysed goes through Anthropic's Claude API, and Anthropic doesn't use it to train its models.",
+        bio: "Backend engineer. Rust and TypeScript in production, hosting and security included. Makes sure the tool runs and handles the load.",
       },
       {
         role: "Artificial intelligence",
@@ -359,6 +388,21 @@ const en: typeof fr = {
     selected: "Address selected",
   },
   footer: "Le Strict Nécessaire · Brussels · first version of the site",
+  legal: {
+    link: "Legal notice and privacy",
+    title: "Legal notice and privacy",
+    editorTitle: "Who publishes this site",
+    editor:
+      "This site is published by Axel Hoffmann and Ilias Ibishev, in Brussels. There is no company yet.",
+    contactLabel: "Contact:",
+    privacyTitle: "Your data on this site",
+    privacy:
+      "This site sets no cookies and has no forms or audience measurement. If you write to us, your message is only used to reply to you.",
+    documentsTitle: "Your documents in Artemis",
+    documents:
+      "Your files stay stored on your side. Only the content to be analysed is sent to the AI model, and it isn't used to train models.",
+    back: "Back to the home page",
+  },
   notFound: {
     title: "Page not found",
     text: "This page doesn't exist, or no longer does.",
