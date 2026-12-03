@@ -9,6 +9,9 @@ import { translations } from "../i18n/ui";
 
 const t = translations(Astro.currentLocale).artemis;
 const images = [etape1, etape2, etape3, etape4, etape5];
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const video = `${base}artemis-demo.mp4`;
+const poster = `${base}artemis-demo.jpg`;
 ---
 
 <section id="artemis">
@@ -17,6 +20,24 @@ const images = [etape1, etape2, etape3, etape4, etape5];
     <h2>{t.title}</h2>
     <p>{t.intro}</p>
   </div>
+  <figure class="demo" data-reveal>
+    <video
+      controls
+      playsinline
+      muted
+      preload="none"
+      poster={poster}
+      width="1280"
+      height="720"
+      aria-label={t.videoLabel}
+    >
+      <source src={video} type="video/mp4" />
+      <p>
+        {t.videoFallback} <a href={video} download>{t.videoDownload}</a>
+      </p>
+    </video>
+    <figcaption>{t.videoTitle}</figcaption>
+  </figure>
   <ol class="steps">
     {t.steps.map((step, index) => (
       <li data-reveal>
@@ -56,11 +77,50 @@ const images = [etape1, etape2, etape3, etape4, etape5];
       </div>
     ))}
   </div>
+  <aside class="data" data-reveal>
+    <h3>{t.dataTitle}</h3>
+    <p>{t.dataText}</p>
+  </aside>
 </section>
 
 <script src="../scripts/viewpoint-toggle.ts"></script>
 
 <style>
+  .demo {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .demo video {
+    display: block;
+    width: 100%;
+    max-width: 960px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    background: var(--paper);
+    border-radius: 2px;
+    box-shadow:
+      0 1px 2px rgb(20 30 25 / 0.12),
+      0 8px 24px rgb(20 30 25 / 0.1);
+  }
+  .demo figcaption {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .data {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 62ch;
+    padding: 18px 22px;
+    border-left: 3px solid var(--stamp);
+    background: var(--paper);
+  }
+  .data p {
+    color: var(--muted);
+  }
   .steps {
     list-style: none;
     counter-reset: s;

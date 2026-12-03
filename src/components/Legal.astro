@@ -1,0 +1,61 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { translations } from "../i18n/ui";
+
+const locale = Astro.currentLocale === "en" ? "en" : "fr";
+const t = translations(locale).legal;
+const email = "ibishev@artemis-tech.be";
+---
+
+<main class="wrap legal" id="content" tabindex="-1">
+  <h1>{t.title}</h1>
+  <section>
+    <h2>{t.editorTitle}</h2>
+    <p>{t.editor}</p>
+    <p>{t.contactLabel} <a href={`mailto:${email}`}>{email}</a></p>
+  </section>
+  <section>
+    <h2>{t.privacyTitle}</h2>
+    <p>{t.privacy}</p>
+  </section>
+  <section>
+    <h2>{t.documentsTitle}</h2>
+    <p>{t.documents}</p>
+  </section>
+  <a class="back" href={getRelativeLocaleUrl(locale)}>{t.back}</a>
+</main>
+
+<style>
+  .legal {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    max-width: 70ch;
+    min-height: 70vh;
+  }
+  .legal h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+  }
+  .legal section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .legal h2 {
+    font-size: clamp(1.2rem, 3vw, 1.6rem);
+  }
+  .back {
+    align-self: flex-start;
+    padding: 14px 22px;
+    border-radius: 2px;
+    background: var(--ink);
+    color: var(--bg);
+    font-family: var(--display);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .back:hover {
+    background: var(--hl);
+    color: var(--on-hl);
+  }
+</style>
