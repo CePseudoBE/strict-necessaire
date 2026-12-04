@@ -36,12 +36,12 @@ const fr = {
         status: "ok",
       },
       {
-        text: "vantail de 1030 x 2315 mm",
+        text: "vantail de 1030 × 2315 mm",
         verdict: "Couvert · PV 114",
         status: "ok",
       },
       {
-        text: "oculus vitré 400 x 600 mm",
+        text: "oculus vitré 400 × 600 mm",
         verdict: "Une question au spécialiste",
         status: "warn",
       },
@@ -66,7 +66,7 @@ const fr = {
     items: [
       {
         title: "Un chatbot sur votre page d'accueil",
-        text: "Vos clients veulent une réponse, pas une conversation. On préfère un outil interne qui aide votre équipe à répondre plus vite et juste.",
+        text: "Vos clients veulent une réponse, pas une conversation. On préfère un outil interne qui aide votre équipe à répondre plus vite et plus juste.",
       },
       {
         title: "Une IA qui décide toute seule",
@@ -74,15 +74,15 @@ const fr = {
       },
       {
         title: "De l'IA pour dire qu'on en fait",
-        text: "Si le problème se règle avec une règle métier, un formulaire ou un script, c'est ce qu'on livre. C'est moins cher et ça ne devine pas.",
+        text: "Si une règle métier, un formulaire ou un script suffit, c'est ce qu'on livre. C'est moins cher et ça ne devine pas.",
       },
     ],
   },
   artemis: {
     label: "Ce qu'on a construit",
-    title: "Artemis vérifie une demande client contre vos PV.",
+    title: "Artemis compare une demande client à vos PV.",
     intro:
-      "Chaque demande doit être comparée, ligne par ligne, aux procès-verbaux qui disent ce que vous avez le droit de vendre. À la main, c'est long et rébarbatif. Artemis fait la lecture, votre spécialiste garde la décision.",
+      "Chaque demande doit être comparée, ligne par ligne, aux procès-verbaux (PV, ATG) qui disent ce que vous avez le droit de vendre. À la main, c'est long et rébarbatif. Artemis fait la lecture, votre spécialiste garde la décision.",
     steps: [
       {
         title: "Le mail arrive",
@@ -125,10 +125,10 @@ const fr = {
         args: [
           {
             title: "Vous répondez à plus d'offres",
-            text: "Aujourd'hui, on trie et on ne répond qu'à certaines demandes, faute de temps. Avec la vérification préparée, vous pouvez en traiter beaucoup plus.",
+            text: "Aujourd'hui, faute de temps, vous ne chiffrez qu'une partie des demandes. Avec la vérification préparée, vous pouvez en traiter davantage.",
           },
           {
-            title: "Des heures d'expert rendues",
+            title: "Vos experts récupèrent des heures",
             text: "Le temps de vos profils les plus chers passe de la lecture de PV à la décision et à la relation client.",
           },
           {
@@ -161,7 +161,7 @@ const fr = {
     label: "Nous deux",
     title: "Deux personnes, et vous parlez à celles qui codent.",
     intro:
-      "Pas de commercial, pas de sous-traitance. On vient voir comment vous travaillez, on construit un premier outil sur un vrai cas, et vous jugez sur pièce.",
+      "Pas de commercial, pas de sous-traitance. On vient voir comment vous travaillez, on construit un premier outil sur un vrai cas, et vous jugez sur pièces.",
     people: [
       {
         role: "Backend et infrastructure",
@@ -178,12 +178,12 @@ const fr = {
   contact: {
     label: "Contact",
     title: "Envoyez-nous la tâche que personne ne veut faire.",
-    text: "Décrivez-la en trois lignes. On vous répond si l'IA y est nécessaire, et sinon, ce qu'on ferait à la place.",
+    text: "Décrivez-la en trois lignes. On vous dit si l'IA est utile, et sinon ce qu'on ferait à la place.",
     copy: "Copier l'adresse",
     copied: "Adresse copiée",
     selected: "Adresse sélectionnée",
   },
-  footer: "Le Strict Nécessaire · Bruxelles · première version du site",
+  footer: "Le Strict Nécessaire · Bruxelles",
   legal: {
     link: "Mentions légales et confidentialité",
     title: "Mentions légales et confidentialité",
@@ -244,12 +244,12 @@ const en: typeof fr = {
         status: "ok",
       },
       {
-        text: "1030 x 2315 mm door leaf",
+        text: "1030 × 2315 mm door leaf",
         verdict: "Covered · Report 114",
         status: "ok",
       },
       {
-        text: "400 x 600 mm vision panel",
+        text: "400 × 600 mm vision panel",
         verdict: "One question for the specialist",
         status: "warn",
       },
@@ -329,10 +329,10 @@ const en: typeof fr = {
         args: [
           {
             title: "You answer more requests",
-            text: "Today, you sort requests and only answer some of them, for lack of time. With the check prepared for you, you can handle many more of them.",
+            text: "Today, for lack of time, you only price some of the requests. With the check prepared for you, you can handle more of them.",
           },
           {
-            title: "Expert hours given back",
+            title: "Your experts get hours back",
             text: "Your most expensive people move from reading reports to making decisions and talking to customers.",
           },
           {
@@ -387,7 +387,7 @@ const en: typeof fr = {
     copied: "Address copied",
     selected: "Address selected",
   },
-  footer: "Le Strict Nécessaire · Brussels · first version of the site",
+  footer: "Le Strict Nécessaire · Brussels",
   legal: {
     link: "Legal notice and privacy",
     title: "Legal notice and privacy",
