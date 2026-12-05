@@ -82,7 +82,7 @@ const fr = {
     label: "Ce qu'on a construit",
     title: "Artemis compare une demande client à vos PV.",
     intro:
-      "Chaque demande doit être comparée, ligne par ligne, aux procès-verbaux (PV, ATG) qui disent ce que vous avez le droit de vendre. À la main, c'est long et rébarbatif. Artemis fait la lecture, votre spécialiste garde la décision.",
+      "Chaque demande doit être comparée, ligne par ligne, aux procès-verbaux (PV, ATG) qui disent ce que vous avez le droit de vendre. Il faut ensuite remplir le bordereau, porte par porte. À la main, c'est long et rébarbatif. Artemis fait la lecture et prépare le bordereau, votre spécialiste garde la décision.",
     steps: [
       {
         title: "Le mail arrive",
@@ -105,8 +105,8 @@ const fr = {
         alt: "Trois notes adhésives jaunes et un stylo.",
       },
       {
-        title: "Le PDF technique",
-        text: "Un document prêt à relire et à envoyer.",
+        title: "Le rapport et le bordereau",
+        text: "Un rapport PDF prêt à relire, et le bordereau Excel : l'équipement de chaque porte, article par article.",
         alt: "Dossier vert marqué d'un tampon violet.",
       },
     ],
@@ -150,8 +150,8 @@ const fr = {
             text: "Quelques questions courtes, sur les points où votre jugement compte vraiment.",
           },
           {
-            title: "Le document est déjà rédigé",
-            text: "Vous relisez et corrigez un PDF technique au lieu de partir d'une page blanche.",
+            title: "Le rapport et le bordereau sont déjà prêts",
+            text: "Vous relisez et corrigez le rapport et le bordereau au lieu de partir d'une page blanche.",
           },
         ],
       },
@@ -286,7 +286,7 @@ const en: typeof fr = {
     label: "What we built",
     title: "Artemis checks a customer request against your test reports.",
     intro:
-      "Every request has to be compared, line by line, with the test reports that say what you're allowed to sell. By hand, it's slow and tedious. Artemis does the reading. Your specialist keeps the decision.",
+      "Every request has to be compared, line by line, with the test reports that say what you're allowed to sell. Then the bill of quantities has to be filled in, door by door. By hand, it's slow and tedious. Artemis does the reading and prepares the bill of quantities. Your specialist keeps the decision.",
     steps: [
       {
         title: "The email arrives",
@@ -309,8 +309,8 @@ const en: typeof fr = {
         alt: "Three yellow sticky notes and a pen.",
       },
       {
-        title: "The technical PDF",
-        text: "A document ready to review and send.",
+        title: "The report and the bill of quantities",
+        text: "A PDF report ready to review, and the Excel bill of quantities: the hardware for each door, item by item.",
         alt: "Green folder marked with a purple stamp.",
       },
     ],
@@ -354,8 +354,8 @@ const en: typeof fr = {
             text: "A few short questions, on the points where your judgement really counts.",
           },
           {
-            title: "The document is already written",
-            text: "You review and correct a technical PDF instead of starting from a blank page.",
+            title: "The report and the bill of quantities are ready",
+            text: "You review and correct the report and the bill of quantities instead of starting from a blank page.",
           },
         ],
       },
