@@ -105,9 +105,14 @@ const fr = {
         alt: "Trois notes adhésives jaunes et un stylo.",
       },
       {
-        title: "Le rapport et le bordereau",
-        text: "Un rapport PDF prêt à relire, et le bordereau Excel : l'équipement de chaque porte, article par article.",
+        title: "Le PDF technique",
+        text: "Un document prêt à relire et à envoyer.",
         alt: "Dossier vert marqué d'un tampon violet.",
+      },
+      {
+        title: "Le bordereau",
+        text: "Le bordereau Excel : l'équipement de chaque porte, article par article.",
+        alt: "Bordereau imprimé rempli de croix, une ligne surlignée en jaune.",
       },
     ],
     videoTitle: "La démo en 1 min 40",
@@ -309,9 +314,14 @@ const en: typeof fr = {
         alt: "Three yellow sticky notes and a pen.",
       },
       {
-        title: "The report and the bill of quantities",
-        text: "A PDF report ready to review, and the Excel bill of quantities: the hardware for each door, item by item.",
+        title: "The technical PDF",
+        text: "A document ready to review and send.",
         alt: "Green folder marked with a purple stamp.",
+      },
+      {
+        title: "The bill of quantities",
+        text: "The Excel bill of quantities: the hardware for each door, item by item.",
+        alt: "Printed bill of quantities filled with crosses, one row highlighted in yellow.",
       },
     ],
     videoTitle: "The demo in 1 min 40",
