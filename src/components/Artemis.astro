@@ -5,10 +5,11 @@ import etape2 from "../assets/img/etape-2.png";
 import etape3 from "../assets/img/etape-3.png";
 import etape4 from "../assets/img/etape-4.png";
 import etape5 from "../assets/img/etape-5.png";
+import etape6 from "../assets/img/etape-6.png";
 import { translations } from "../i18n/ui";
 
 const t = translations(Astro.currentLocale).artemis;
-const images = [etape1, etape2, etape3, etape4, etape5];
+const images = [etape1, etape2, etape3, etape4, etape5, etape6];
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const video = `${base}artemis-demo.mp4`;
 const poster = `${base}artemis-demo.jpg`;
@@ -45,7 +46,7 @@ const poster = `${base}artemis-demo.jpg`;
           src={images[index]}
           alt={step.alt}
           widths={[200, 320, 480]}
-          sizes="(max-width: 480px) 88px, (max-width: 860px) 45vw, 210px"
+          sizes="(max-width: 480px) 88px, (max-width: 860px) 45vw, 180px"
         />
         <h3>{step.title}</h3>
         <p>{step.text}</p>
@@ -127,7 +128,7 @@ const poster = `${base}artemis-demo.jpg`;
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 20px;
   }
   .steps li {
