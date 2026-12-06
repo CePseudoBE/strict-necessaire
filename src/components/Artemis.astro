@@ -18,45 +18,23 @@ const photos = [step1, step2, step3, step4, step5, step6];
     <h2>{t.title}</h2>
     <p>{t.intro}</p>
   </div>
-  <div class="story" id="story">
-    <div class="stage" aria-hidden="true">
-      <div class="frame" id="frame">
-        {photos.map((src, i) => (
-          <Image
-            src={src}
-            alt=""
-            widths={[480, 720]}
-            sizes="(min-width: 901px) 480px, 100vw"
-            class={i === 0 ? "on" : ""}
-            loading={i === 0 ? "eager" : "lazy"}
-          />
-        ))}
-      </div>
-      <div class="stage-foot">
-        <span class="count" id="count">
-          1<small>/6</small>
-        </span>
-        <span class="rail">
-          <i id="rail"></i>
-        </span>
-      </div>
-    </div>
-    <ol class="steps" id="steps">
-      {t.steps.map((step, i) => (
-        <li>
-          <h3>{step.title}</h3>
-          <p>{step.text}</p>
+  <ol class="steps">
+    {t.steps.map((step, i) => (
+      <li>
+        <div class="ph">
           <Image
             src={photos[i]}
             alt={step.alt}
-            widths={[420, 720]}
-            sizes="420px"
+            widths={[360, 540]}
+            sizes="(min-width: 1001px) 190px, (min-width: 561px) 31vw, 46vw"
             loading="lazy"
           />
-        </li>
-      ))}
-    </ol>
-  </div>
+        </div>
+        <h3>{step.title}</h3>
+        <p>{step.text}</p>
+      </li>
+    ))}
+  </ol>
 </section>
 
 <section class="wrap sec" aria-label={t.timeLabel}>
@@ -91,67 +69,10 @@ const photos = [step1, step2, step3, step4, step5, step6];
 </section>
 
 <style>
-  .story {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    gap: clamp(28px, 5vw, 80px);
-  }
-  .stage {
-    position: sticky;
-    top: max(24px, calc(50vh - 290px));
-    align-self: start;
-    display: none;
-  }
-  .frame {
-    position: relative;
-    aspect-ratio: 1;
-    border-radius: 8px;
-    overflow: hidden;
-    background: var(--bg2);
-    border: 1px solid var(--line);
-  }
-  .frame :global(img) {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .frame :global(img:not(.on)) {
-    opacity: 0;
-  }
-  .stage-foot {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-top: 16px;
-  }
-  .count {
-    font: 700 2.4rem/1 var(--display);
-    color: var(--wood2);
-    min-width: 3.2ch;
-    font-variant-numeric: tabular-nums;
-  }
-  .count small {
-    font-size: 0.5em;
-    color: var(--muted);
-  }
-  .rail {
-    flex: 1;
-    height: 3px;
-    background: var(--line);
-    border-radius: 2px;
-    overflow: hidden;
-  }
-  .rail i {
-    display: block;
-    height: 100%;
-    width: 100%;
-    background: var(--red);
-    transform-origin: 0 50%;
-    transform: scaleX(var(--p, 1));
-  }
   .steps {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(14px, 2vw, 22px);
     list-style: none;
     margin: 0;
     padding: 0;
@@ -159,53 +80,51 @@ const photos = [step1, step2, step3, step4, step5, step6];
   }
   .steps li {
     counter-increment: s;
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 6px 20px;
-    padding: 28px 0;
-    border-top: 1px solid var(--line);
-    transition: opacity 0.4s;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
   }
-  .steps li::before {
-    content: counter(s);
-    grid-row: span 3;
-    font: 700 2.6rem/1 var(--display);
-    color: var(--wood);
-    min-width: 1ch;
+  .ph {
+    position: relative;
   }
-  .steps h3 {
-    font-size: clamp(1.6rem, 2.6vw, 2.1rem);
-  }
-  .steps p {
-    color: var(--muted);
-    font-size: 1.06rem;
-  }
-  .steps :global(img) {
-    grid-column: 2;
-    border-radius: 6px;
-    margin-top: 10px;
+  .ph :global(img) {
+    display: block;
     width: 100%;
     height: auto;
-    max-width: 420px;
     aspect-ratio: 1;
     object-fit: cover;
+    border-radius: 4px;
   }
-  .has-stage .stage {
-    display: block;
+  .ph::after {
+    content: counter(s);
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font: 700 0.9rem/1 var(--display);
+    background: var(--bg);
+    color: var(--wood2);
   }
-  .has-stage .steps :global(img) {
-    display: none;
+  .steps h3 {
+    font-size: 1.22rem;
+    margin-top: 8px;
   }
-  .has-stage .steps li {
-    min-height: min(62vh, 560px);
-    align-content: center;
+  .steps p {
+    font-size: 0.95rem;
+    color: var(--muted);
   }
-  .has-stage .steps li.dim {
-    opacity: 0.32;
+  @media (max-width: 1000px) {
+    .steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
-  @media (max-width: 900px) {
-    .story {
-      grid-template-columns: minmax(0, 1fr);
+  @media (max-width: 560px) {
+    .steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
