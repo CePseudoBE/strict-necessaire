@@ -12,7 +12,9 @@ const email = "ibishev@artemis-tech.be";
   <section>
     <h2>{t.editorTitle}</h2>
     <p>{t.editor}</p>
-    <p>{t.contactLabel} <a href={`mailto:${email}`}>{email}</a></p>
+    <p>
+      {t.contactLabel} <a href={`mailto:${email}`}>{email}</a>
+    </p>
   </section>
   <section>
     <h2>{t.privacyTitle}</h2>
@@ -22,11 +24,15 @@ const email = "ibishev@artemis-tech.be";
     <h2>{t.documentsTitle}</h2>
     <p>{t.documents}</p>
   </section>
-  <a class="back" href={getRelativeLocaleUrl(locale)}>{t.back}</a>
+  <a class="back" href={getRelativeLocaleUrl(locale)}>
+    {t.back}
+  </a>
 </main>
 
 <style>
   .legal {
+    margin-top: clamp(48px, 8vw, 96px);
+    margin-bottom: 64px;
     display: flex;
     flex-direction: column;
     gap: 28px;
@@ -48,8 +54,8 @@ const email = "ibishev@artemis-tech.be";
     align-self: flex-start;
     padding: 14px 22px;
     border-radius: 2px;
-    background: var(--ink);
-    color: var(--bg);
+    background: var(--red);
+    color: #fff;
     font-family: var(--display);
     font-weight: 600;
     text-decoration: none;

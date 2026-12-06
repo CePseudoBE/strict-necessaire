@@ -1,0 +1,165 @@
+---
+import { translations } from "../i18n/ui";
+
+const t = translations(Astro.currentLocale).demo;
+---
+
+<section class="wrap sec" id="demo">
+  <div class="head">
+    <p class="lbl">{t.label}</p>
+    <h2>{t.title}</h2>
+  </div>
+  <figure class="film">
+    <div class="box" id="filmBox">
+      <video
+        controls
+        playsinline
+        muted
+        preload="none"
+        poster="/artemis-demo.jpg"
+        width="1280"
+        height="720"
+        aria-label={t.videoLabel}
+      >
+        <source src="/artemis-demo.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <figcaption>{t.caption}</figcaption>
+  </figure>
+
+  <div class="seg" role="group" aria-label={t.viewpointLabel}>
+    {t.viewpoints.map((v, i) => (
+      <button
+        type="button"
+        aria-pressed={i === 0 ? "true" : "false"}
+        data-p={v.id}
+      >
+        {v.label}
+      </button>
+    ))}
+  </div>
+  {t.viewpoints.map((v, i) => (
+    <div class="args" id={`p-${v.id}`} hidden={i !== 0}>
+      {v.args.map((a) => (
+        <div>
+          <h3>{a.title}</h3>
+          <p>{a.text}</p>
+        </div>
+      ))}
+    </div>
+  ))}
+
+  <aside class="data">
+    <svg
+      viewBox="0 0 32 32"
+      fill="none"
+      stroke="#e3a96d"
+      stroke-width="2"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="7" y="14" width="18" height="14" rx="1"></rect>
+      <path d="M11 14V9a5 5 0 0 1 10 0v5"></path>
+    </svg>
+    <h3>{t.dataTitle}</h3>
+    <p>{t.data}</p>
+  </aside>
+</section>
+
+<style>
+  .film {
+    margin: 0;
+  }
+  .box {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.8);
+    background: #000;
+  }
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  figcaption {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .seg {
+    display: inline-flex;
+    flex-wrap: wrap;
+    margin-top: clamp(64px, 8vw, 96px);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px;
+    gap: 4px;
+  }
+  .seg button {
+    background: none;
+    border: 0;
+    min-height: 44px;
+    padding: 0 20px;
+    font: 600 1.05rem var(--display);
+    color: var(--muted);
+    border-radius: 999px;
+    transition:
+      background 0.25s,
+      color 0.25s;
+  }
+  .seg button[aria-pressed="true"] {
+    background: var(--wood);
+    color: #1a120d;
+  }
+  .args {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(20px, 3vw, 44px);
+    margin-top: 30px;
+  }
+  .args[hidden] {
+    display: none;
+  }
+  .args div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .args p,
+  .data p {
+    color: var(--muted);
+  }
+  .data {
+    margin-top: clamp(56px, 7vw, 80px);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 6px 18px;
+    align-items: start;
+    max-width: 780px;
+    padding: 22px 24px;
+    background: var(--bg2);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+  .data svg {
+    grid-row: span 2;
+    width: 30px;
+    height: 30px;
+  }
+  @media (max-width: 860px) {
+    .args {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 520px) {
+    .seg button {
+      padding: 0 12px;
+      font-size: 0.98rem;
+    }
+  }
+</style>

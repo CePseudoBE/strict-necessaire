@@ -1,0 +1,111 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { translations } from "../i18n/ui";
+
+const locale = Astro.currentLocale === "en" ? "en" : "fr";
+const t = translations(locale);
+const other = locale === "en" ? "fr" : "en";
+---
+
+<header class="wrap top">
+  <a class="brand" href={getRelativeLocaleUrl(locale)}>
+    <svg viewBox="0 0 18 28" aria-hidden="true">
+      <rect
+        x="1"
+        y="1"
+        width="16"
+        height="26"
+        rx="1"
+        fill="none"
+        stroke="#c07a3e"
+        stroke-width="2"
+      ></rect>
+      <rect x="4" y="4" width="10" height="23" fill="#c07a3e"></rect>
+      <rect x="11" y="14" width="2" height="4" fill="#e2412f"></rect>
+    </svg>
+    Le Strict Nécessaire
+  </a>
+  <nav aria-label={t.nav.label}>
+    <a href="#refus">{t.nav.refus}</a>
+    <a href="#artemis">{t.nav.artemis}</a>
+    <a href="#nous">{t.nav.duo}</a>
+  </nav>
+  <a
+    class="switch"
+    href={getRelativeLocaleUrl(other)}
+    hreflang={other}
+    lang={other}
+    aria-label={t.nav.switchLabel}
+  >
+    {t.nav.switchText}
+  </a>
+  <a class="mail" href="#contact">
+    {t.nav.contact}
+  </a>
+</header>
+
+<style>
+  .top {
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 2.4vw, 24px);
+    padding-block: 22px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.4rem;
+    text-decoration: none;
+    margin-right: auto;
+  }
+  .brand svg {
+    width: 18px;
+    height: 28px;
+    flex: none;
+  }
+  nav {
+    display: flex;
+    gap: clamp(14px, 2.6vw, 32px);
+  }
+  nav a,
+  .switch {
+    text-decoration: none;
+    font-weight: 500;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+  nav a:hover,
+  .switch:hover {
+    color: var(--ink);
+  }
+  .switch {
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    padding: 8px 4px;
+  }
+  .mail {
+    font-weight: 600;
+    text-decoration: none;
+    padding: 9px 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    transition: border-color 0.2s;
+    white-space: nowrap;
+  }
+  .mail:hover {
+    border-color: var(--wood2);
+  }
+  @media (max-width: 900px) {
+    nav {
+      display: none;
+    }
+  }
+  @media (max-width: 480px) {
+    .mail {
+      display: none;
+    }
+  }
+</style>

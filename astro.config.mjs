@@ -14,22 +14,21 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.google(),
-      name: "Bricolage Grotesque",
+      name: "Barlow Condensed",
       cssVariable: "--font-display",
-      weights: [400, 600, 800],
+      weights: [500, 600, 700],
       fallbacks: ["Arial Narrow", "Arial", "sans-serif"],
-      options: { experimental: { variableAxis: { opsz: [["12", "96"]] } } },
     },
     {
       provider: fontProviders.google(),
-      name: "Instrument Sans",
+      name: "Barlow",
       cssVariable: "--font-body",
       weights: [400, 500, 600],
       fallbacks: ["system-ui", "sans-serif"],
     },
     {
       provider: fontProviders.google(),
-      name: "DM Mono",
+      name: "IBM Plex Mono",
       cssVariable: "--font-mono",
       weights: [400, 500],
       fallbacks: ["ui-monospace", "monospace"],
