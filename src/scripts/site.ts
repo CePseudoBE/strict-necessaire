@@ -39,48 +39,6 @@ copy?.addEventListener("click", async () => {
   }
 });
 
-// Steps: on wide screens the pinned photo follows the step being read.
-const story = $("#story");
-const stepEls = $$("#steps li");
-const photos = $$("#frame img");
-const count = $("#count");
-const wide = matchMedia("(min-width: 901px)");
-let current = 0;
-
-function show(i: number, animate: boolean) {
-  if (i === current && animate) return;
-  const previous = photos[current];
-  current = i;
-  photos.forEach((p, k) => p.classList.toggle("on", k === i));
-  stepEls.forEach((s, k) => s.classList.toggle("dim", k !== i));
-  if (count?.firstChild) count.firstChild.nodeValue = String(i + 1);
-  if (!animate) return;
-  gsap.set(previous, { zIndex: 0 });
-  gsap.set(photos[i], { zIndex: 1 });
-  gsap.fromTo(
-    photos[i],
-    { clipPath: "inset(100% 0% 0% 0%)", scale: 1.08, opacity: 1 },
-    {
-      clipPath: "inset(0% 0% 0% 0%)",
-      scale: 1,
-      duration: 0.8,
-      ease: "power3.out",
-      overwrite: true,
-    },
-  );
-}
-
-function layout() {
-  story?.classList.toggle("has-stage", wide.matches);
-  stepEls.forEach((s) => s.classList.remove("dim"));
-  if (wide.matches) show(current, false);
-}
-layout();
-wide.addEventListener("change", () => {
-  layout();
-  ScrollTrigger.refresh();
-});
-
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin);
 
@@ -152,31 +110,6 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
         scrub: 0.6,
       },
     }),
-  );
-
-  stepEls.forEach((el, i) =>
-    ScrollTrigger.create({
-      trigger: el,
-      start: "top 55%",
-      end: "bottom 55%",
-      onToggle: (self) => {
-        if (self.isActive && wide.matches) show(i, true);
-      },
-    }),
-  );
-  gsap.fromTo(
-    "#rail",
-    { "--p": 0 },
-    {
-      "--p": 1,
-      ease: "none",
-      scrollTrigger: {
-        trigger: "#steps",
-        start: "top 55%",
-        end: "bottom 55%",
-        scrub: true,
-      },
-    },
   );
 
   // Time saved: the bars grow, the minutes count up.
