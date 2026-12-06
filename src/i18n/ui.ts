@@ -1,8 +1,10 @@
+type Status = "ok" | "no";
+
 const fr = {
   meta: {
     title: "Le Strict Nécessaire · Outils IA sur mesure pour PME, Bruxelles",
     description:
-      "Studio IA à deux, à Bruxelles. On construit des outils qui font à votre place le travail long, répétitif et vérifiable. Si un tableur suffit, on vous le dit.",
+      "Studio IA à deux, à Bruxelles. On construit des outils qui font à votre place le travail long, répétitif et vérifiable. Quand un tableur suffit, on vous le dit.",
     locale: "fr_BE",
     ogImageAlt:
       "Bureau en bois vu du dessus : pile de procès-verbaux surlignés, tampon, encreur violet et surligneur jaune.",
@@ -11,112 +13,137 @@ const fr = {
   skipLink: "Aller au contenu",
   nav: {
     label: "Navigation principale",
-    refus: "Ce qu'on refuse",
+    refus: "Nos principes",
     artemis: "Artemis",
-    duo: "Nous deux",
-    contact: "Contact",
+    duo: "Qui sommes-nous",
+    contact: "Nous écrire",
     switchLabel: "English version",
     switchText: "EN",
   },
   hero: {
-    label: "Studio IA à deux · Bruxelles",
-    titleBefore: "L'IA, mais",
-    titleMark: "seulement",
-    titleAfter: "là où il en faut.",
-    lead: "On construit des outils qui font à votre place le travail long, répétitif et vérifiable. Si un tableur suffit, on vous le dit et on ne vous facture pas d'IA.",
-    cta: "Montrez-nous votre tâche pénible",
-    demoLabel: "Démonstration : une demande client analysée contre des PV",
-    from: "De : bureau d'études",
-    subject: "Objet : demande de prix, 14 blocs-portes",
-    greeting: "Bonjour, pour le chantier de l'école, il nous faudrait :",
+    title: "L'IA, mais seulement là où il en faut.",
+    lead: "On construit pour les PME des outils qui font le travail long, répétitif et vérifiable. Quand un tableur suffit, on vous le dit, et on ne vous vend pas d'IA.",
+    cta: "Décrire ma tâche",
+    ctaArtemis: "Voir Artemis",
+    benchLabel:
+      "Exemple fictif : une demande de prix pour un bloc-porte, vérifiée exigence par exigence",
+    fictional: "Exemple fictif",
+    subjectLabel: "Objet :",
+    subject: "Résidence du Vieux-Moulin, 14 blocs-portes",
+    fromLabel: "De :",
+    from: "bureau d'études",
+    greeting: "Bonjour, pour ce chantier, il nous faudrait :",
     requirements: [
       {
         text: "résistance au feu EI1 30",
-        verdict: "Couvert · PV 114",
-        status: "ok",
+        verdict: "Couvert, ATG 9114 § 7.1",
+        status: "ok" as Status,
       },
       {
         text: "vantail de 1030 × 2315 mm",
-        verdict: "Couvert · PV 114",
-        status: "ok",
+        verdict: "Couvert, ATG 9114 § 4.1",
+        status: "ok" as Status,
       },
       {
         text: "oculus vitré 400 × 600 mm",
-        verdict: "Une question au spécialiste",
-        status: "warn",
+        verdict: "Question au spécialiste",
+        status: "no" as Status,
       },
       {
         text: "ferme-porte encastré",
         verdict: "Hors PV choisis",
-        status: "no",
+        status: "no" as Status,
       },
       {
         text: "finition stratifiée chêne",
         verdict: "Sans incidence",
-        status: "ok",
+        status: "ok" as Status,
       },
     ],
-    stamp: "Analysé · 5 exigences · 1 question",
-    disclaimer: "Exemple inventé pour la démonstration.",
-    replay: "Rejouer",
+    stamp: "Analysé · 1 question · 1 hors PV",
+    replay: "Rejouer la vérification",
+    foot: [
+      { title: "Bloc-porte type A", text: "Élévation, face couloir" },
+      { title: "EI1 30", text: "Classement demandé" },
+      { title: "Vérifié par Artemis", text: "Relu par votre spécialiste" },
+    ],
   },
   refus: {
-    label: "Ce qu'on refuse de construire",
-    title: "Trois projets qu'on vous déconseillera.",
+    label: "Nos principes",
+    title: "Trois projets qu'on refusera de vous vendre.",
+    instead: "À la place :",
     items: [
       {
-        title: "Un chatbot sur votre page d'accueil",
-        text: "Vos clients veulent une réponse, pas une conversation. On préfère un outil interne qui aide votre équipe à répondre plus vite et plus juste.",
+        title: "Un chatbot sur votre site",
+        why: "Vos clients veulent une réponse, pas une conversation.",
+        instead:
+          "un outil interne qui aide votre équipe à répondre plus vite et plus juste.",
       },
       {
-        title: "Une IA qui décide toute seule",
-        text: "Dans un métier technique, quelqu'un signe. Nos outils préparent le dossier, posent les bonnes questions à votre spécialiste, et lui laissent le dernier mot.",
+        title: "Une IA qui décide seule",
+        why: "Dans un métier technique, quelqu'un signe et en répond.",
+        instead:
+          "un dossier préparé, des questions posées à votre spécialiste, et le dernier mot pour lui.",
       },
       {
-        title: "De l'IA pour dire qu'on en fait",
-        text: "Si une règle métier, un formulaire ou un script suffit, c'est ce qu'on livre. C'est moins cher et ça ne devine pas.",
+        title: "De l'IA pour faire moderne",
+        why: "Si une règle métier, un formulaire ou un script suffit, l'IA n'apporte que du coût.",
+        instead:
+          "la solution la plus simple qui marche. Elle coûte moins cher, et elle ne devine pas.",
       },
     ],
   },
   artemis: {
     label: "Ce qu'on a construit",
-    title: "Artemis compare une demande client à vos PV.",
+    title:
+      "Artemis vérifie vos demandes de portes coupe-feu dans vos PV, puis prépare le bordereau.",
     intro:
-      "Chaque demande doit être comparée, ligne par ligne, aux procès-verbaux (PV, ATG) qui disent ce que vous avez le droit de vendre. Il faut ensuite remplir le bordereau, porte par porte. À la main, c'est long et rébarbatif. Artemis fait la lecture et prépare le bordereau, votre spécialiste garde la décision.",
+      "Pour chaque porte demandée, il faut retrouver dans les procès-verbaux (PV, ATG) ce que vous avez le droit de vendre, puis remplir le bordereau article par article. Artemis fait ce travail de lecture. Votre spécialiste relit et décide.",
     steps: [
       {
         title: "Le mail arrive",
-        text: "On part du message du client, tel qu'il est.",
-        alt: "Enveloppe ouverte posée sur un bureau, une lettre dépasse.",
+        text: "Vous collez le message du client, tel qu'il est. Pas de formulaire à remplir.",
+        alt: "Enveloppe kraft ouverte sur un bureau en bois.",
       },
       {
-        title: "On joint les pièces",
-        text: "Plans, métrés, cahier des charges : tout ce qui accompagne la demande.",
-        alt: "Plans de bâtiment réunis par un trombone.",
+        title: "Les pièces jointes",
+        text: "Plans, métrés, cahier des charges, bordereau du client : PDF, Word, Excel ou photos.",
+        alt: "Plans d'architecte attachés par un trombone.",
       },
       {
-        title: "On choisit les PV",
-        text: "Vous sélectionnez les procès-verbaux à comparer.",
-        alt: "Cinq classeurs verts alignés, l'un d'eux tiré vers le bas.",
+        title: "Vos PV",
+        text: "Vous cochez les procès-verbaux à comparer, dans votre propre bibliothèque.",
+        alt: "Classeurs rouges, l'un sorti du rang.",
       },
       {
         title: "Quelques questions",
-        text: "L'IA analyse, puis demande au spécialiste ce qu'elle ne peut pas trancher.",
-        alt: "Trois notes adhésives jaunes et un stylo.",
+        text: "L'IA lit tout, puis pose à votre spécialiste les quelques questions qu'elle ne peut pas trancher seule.",
+        alt: "Notes adhésives jaunes et un stylo rouge.",
       },
       {
-        title: "Le rapport et le bordereau",
-        text: "Un rapport PDF prêt à relire, et le bordereau Excel : l'équipement de chaque porte, article par article.",
-        alt: "Dossier vert marqué d'un tampon violet.",
+        title: "Le rapport",
+        text: "Un verdict par porte, avec le paragraphe et la page du PV. L'outil revérifie lui-même chaque page citée.",
+        alt: "Chemise kraft marquée d'un tampon rouge.",
+      },
+      {
+        title: "Le bordereau",
+        text: "L'équipement de chaque porte, article par article, dans un fichier Excel prêt à relire.",
+        alt: "Bordereau imprimé rempli de croix, une ligne surlignée, et un stylo.",
       },
     ],
-    videoTitle: "La démo en 1 min 40",
+    timeLabel: "Le temps gagné",
+    minutes: "min",
+    timeLead: "pour analyser un vrai dossier de 62 portes et 52 pages.",
+    timeNote: "Le même travail, à la main : une journée, parfois plusieurs.",
+    withArtemis: "Avec Artemis",
+    byHand: "À la main",
+    byHandValue: "des heures",
+  },
+  demo: {
+    label: "La démo",
+    title: "L'outil, du mail du client au bordereau, en 1 min 37.",
     videoLabel: "Vidéo de démonstration d'Artemis, sans son.",
-    videoFallback: "Votre navigateur ne lit pas la vidéo.",
-    videoDownload: "Télécharger la vidéo",
-    dataTitle: "Vos documents",
-    dataText:
-      "Vos fichiers restent stockés chez vous. Seul le contenu à analyser est envoyé au modèle d'IA, et il ne sert pas à entraîner des modèles.",
+    caption: "Sans son. Exemple fictif : chantier, PV et produits inventés.",
     viewpointLabel: "Choisir votre point de vue",
     viewpoints: [
       {
@@ -124,8 +151,8 @@ const fr = {
         label: "Vous dirigez",
         args: [
           {
-            title: "Vous répondez à plus d'offres",
-            text: "Aujourd'hui, faute de temps, vous ne chiffrez qu'une partie des demandes. Avec la vérification préparée, vous pouvez en traiter davantage.",
+            title: "Plus d'offres envoyées",
+            text: "Faute de temps, une partie des demandes n'est jamais chiffrée. Avec la vérification préparée, vous en traitez davantage.",
           },
           {
             title: "Vos experts récupèrent des heures",
@@ -143,30 +170,31 @@ const fr = {
         args: [
           {
             title: "Fini la relecture ligne par ligne",
-            text: "L'outil repère les exigences dans le mail et les pièces, et les confronte aux PV choisis.",
+            text: "L'outil repère les exigences dans le mail et les pièces, et les compare aux PV choisis.",
           },
           {
-            title: "On vous demande l'essentiel",
+            title: "On ne vous demande que l'essentiel",
             text: "Quelques questions courtes, sur les points où votre jugement compte vraiment.",
           },
           {
-            title: "Le rapport et le bordereau sont déjà prêts",
-            text: "Vous relisez et corrigez le rapport et le bordereau au lieu de partir d'une page blanche.",
+            title: "Le rapport et le bordereau sont prêts",
+            text: "Vous relisez et corrigez au lieu de partir d'une page blanche.",
           },
         ],
       },
     ],
+    dataTitle: "Vos documents",
+    data: "Vos fichiers restent stockés chez vous. Seul le contenu à analyser est envoyé au modèle d'IA, et il ne sert pas à entraîner des modèles.",
   },
   duo: {
-    label: "Nous deux",
-    title: "Deux personnes, et vous parlez à celles qui codent.",
-    intro:
-      "Pas de commercial, pas de sous-traitance. On vient voir comment vous travaillez, on construit un premier outil sur un vrai cas, et vous jugez sur pièces.",
+    label: "Qui sommes-nous",
+    title: "Deux ingénieurs. Vous parlez directement à ceux qui codent.",
+    intro: "Pas de commercial entre nous et vous, pas de sous-traitance.",
     people: [
       {
         role: "Backend et infrastructure",
         name: "Axel Hoffmann",
-        bio: "Ingénieur backend. Rust et TypeScript en production, hébergement et sécurité compris. Il fait en sorte que l'outil tourne et tienne la charge.",
+        bio: "Ingénieur backend. Rust et TypeScript en production, hébergement et sécurité compris. Il fait en sorte que l'outil tourne, tienne la charge et que vos fichiers restent chez vous.",
       },
       {
         role: "Intelligence artificielle",
@@ -174,16 +202,34 @@ const fr = {
         bio: "Ingénieur informatique, spécialisé en intelligence artificielle. Il conçoit la partie IA de nos outils et la garde là où elle est vraiment utile.",
       },
     ],
+    howLabel: "Comment on travaille",
+    how: [
+      {
+        title: "On vient voir",
+        text: "Une visite pour comprendre la tâche, sur vos vrais documents.",
+      },
+      {
+        title: "Un premier outil",
+        text: "Construit sur un de vos cas réels, pas sur une maquette.",
+      },
+      {
+        title: "Vous jugez sur pièces",
+        text: "Vous gardez l'outil si le temps gagné se voit.",
+      },
+    ],
   },
   contact: {
     label: "Contact",
     title: "Envoyez-nous la tâche que personne ne veut faire.",
-    text: "Décrivez-la en trois lignes. On vous dit si l'IA est utile, et sinon ce qu'on ferait à la place.",
+    text: "Décrivez-la en trois lignes. On vous dit si l'IA peut aider, et sinon ce qu'on ferait à la place.",
+    writeTo: "Écrire à",
+    by: "Par",
+    where: "Où",
     copy: "Copier l'adresse",
     copied: "Adresse copiée",
     selected: "Adresse sélectionnée",
   },
-  footer: "Le Strict Nécessaire · Bruxelles",
+  footer: "Le Strict Nécessaire, Bruxelles",
   legal: {
     link: "Mentions légales et confidentialité",
     title: "Mentions légales et confidentialité",
@@ -210,7 +256,7 @@ const en: typeof fr = {
   meta: {
     title: "Le Strict Nécessaire · Custom AI tools for SMEs, Brussels",
     description:
-      "A two-person AI studio in Brussels. We build tools that do the long, repetitive, verifiable work for you. If a spreadsheet will do, we'll tell you.",
+      "A two-person AI studio in Brussels. We build tools that do the long, repetitive, verifiable work for you. When a spreadsheet will do, we tell you.",
     locale: "en_GB",
     ogImageAlt:
       "Wooden desk seen from above: a stack of highlighted reports, a rubber stamp, a purple ink pad and a yellow highlighter.",
@@ -219,108 +265,134 @@ const en: typeof fr = {
   skipLink: "Skip to content",
   nav: {
     label: "Main navigation",
-    refus: "What we refuse",
+    refus: "Our principles",
     artemis: "Artemis",
-    duo: "The duo",
-    contact: "Contact",
+    duo: "Who we are",
+    contact: "Write to us",
     switchLabel: "Version française",
     switchText: "FR",
   },
   hero: {
-    label: "Two-person AI studio · Brussels",
-    titleBefore: "AI, but",
-    titleMark: "only",
-    titleAfter: "where it's needed.",
-    lead: "We build tools that do the long, repetitive, verifiable work for you. If a spreadsheet will do, we say so and we don't bill you for AI.",
-    cta: "Show us your most tedious task",
-    demoLabel: "Demo: a customer request checked against test reports",
-    from: "From: engineering office",
-    subject: "Subject: quote request, 14 door sets",
-    greeting: "Hello, for the school project, we need:",
+    title: "AI, but only where it's needed.",
+    lead: "We build tools for SMEs that do the long, repetitive, verifiable work. When a spreadsheet will do, we tell you, and we don't sell you AI.",
+    cta: "Describe my task",
+    ctaArtemis: "See Artemis",
+    benchLabel:
+      "Fictional example: a price request for a door set, checked requirement by requirement",
+    fictional: "Fictional example",
+    subjectLabel: "Subject:",
+    subject: "Vieux-Moulin residence, 14 door sets",
+    fromLabel: "From:",
+    from: "design office",
+    greeting: "Hello, for this site we would need:",
     requirements: [
       {
         text: "fire resistance EI1 30",
-        verdict: "Covered · Report 114",
+        verdict: "Covered, ATG 9114 § 7.1",
         status: "ok",
       },
       {
         text: "1030 × 2315 mm door leaf",
-        verdict: "Covered · Report 114",
+        verdict: "Covered, ATG 9114 § 4.1",
         status: "ok",
       },
       {
         text: "400 × 600 mm vision panel",
-        verdict: "One question for the specialist",
-        status: "warn",
+        verdict: "Question for the specialist",
+        status: "no",
       },
       {
         text: "concealed door closer",
-        verdict: "Outside the selected reports",
+        verdict: "Outside the chosen PVs",
         status: "no",
       },
       { text: "oak laminate finish", verdict: "No impact", status: "ok" },
     ],
-    stamp: "Checked · 5 requirements · 1 question",
-    disclaimer: "Made-up example for the demo.",
-    replay: "Replay",
+    stamp: "Checked · 1 question · 1 outside PVs",
+    replay: "Replay the check",
+    foot: [
+      { title: "Door set type A", text: "Elevation, corridor side" },
+      { title: "EI1 30", text: "Rating requested" },
+      { title: "Checked by Artemis", text: "Reviewed by your specialist" },
+    ],
   },
   refus: {
-    label: "What we refuse to build",
-    title: "Three projects we'll talk you out of.",
+    label: "Our principles",
+    title: "Three projects we'll refuse to sell you.",
+    instead: "Instead:",
     items: [
       {
-        title: "A chatbot on your homepage",
-        text: "Your customers want an answer, not a conversation. We'd rather build an internal tool that helps your team answer faster and get it right.",
+        title: "A chatbot on your website",
+        why: "Your customers want an answer, not a conversation.",
+        instead:
+          "an internal tool that helps your team answer faster and more accurately.",
       },
       {
-        title: "An AI that decides on its own",
-        text: "In a technical trade, someone signs off. Our tools prepare the file, ask your specialist the right questions, and leave them the final say.",
+        title: "An AI that decides alone",
+        why: "In a technical trade, someone signs and answers for it.",
+        instead:
+          "a prepared file, questions put to your specialist, and the final word for them.",
       },
       {
-        title: "AI just to say you use AI",
-        text: "If a business rule, a form or a script solves the problem, that's what we deliver. It costs less and it doesn't guess.",
+        title: "AI to look modern",
+        why: "If a business rule, a form or a script will do, AI only adds cost.",
+        instead:
+          "the simplest solution that works. It costs less, and it doesn't guess.",
       },
     ],
   },
   artemis: {
     label: "What we built",
-    title: "Artemis checks a customer request against your test reports.",
+    title:
+      "Artemis checks your fire-door requests against your PVs, then prepares the schedule.",
     intro:
-      "Every request has to be compared, line by line, with the test reports that say what you're allowed to sell. Then the bill of quantities has to be filled in, door by door. By hand, it's slow and tedious. Artemis does the reading and prepares the bill of quantities. Your specialist keeps the decision.",
+      "For every door requested, you have to find in the technical approvals (PVs, ATG) what you are allowed to sell, then fill in the schedule item by item. Artemis does that reading. Your specialist reviews and decides.",
     steps: [
       {
         title: "The email arrives",
-        text: "We start from the customer's message, as it is.",
-        alt: "Open envelope on a desk, a letter sticking out.",
+        text: "You paste the client's message as it is. No form to fill in.",
+        alt: "Open kraft envelope on a wooden desk.",
       },
       {
-        title: "We attach the documents",
-        text: "Drawings, quantities, specifications: everything that comes with the request.",
-        alt: "Building plans held together by a paperclip.",
+        title: "The attachments",
+        text: "Plans, quantities, specification, the client's schedule: PDF, Word, Excel or photos.",
+        alt: "Architect's plans held by a paper clip.",
       },
       {
-        title: "We pick the reports",
-        text: "You select the test reports to compare against.",
-        alt: "Five green binders in a row, one of them pulled down.",
+        title: "Your PVs",
+        text: "You tick the technical approvals to compare against, in your own library.",
+        alt: "Red binders, one pulled out of line.",
       },
       {
         title: "A few questions",
-        text: "The AI analyses, then asks the specialist what it can't settle.",
-        alt: "Three yellow sticky notes and a pen.",
+        text: "The AI reads everything, then asks your specialist the few questions it cannot settle alone.",
+        alt: "Yellow sticky notes and a red pen.",
       },
       {
-        title: "The report and the bill of quantities",
-        text: "A PDF report ready to review, and the Excel bill of quantities: the hardware for each door, item by item.",
-        alt: "Green folder marked with a purple stamp.",
+        title: "The report",
+        text: "One verdict per door, with the paragraph and page of the PV. The tool re-checks every cited page itself.",
+        alt: "Kraft folder marked with a red stamp.",
+      },
+      {
+        title: "The schedule",
+        text: "Each door's hardware, item by item, in an Excel file ready to review.",
+        alt: "Printed schedule full of crosses, one row highlighted, and a pen.",
       },
     ],
-    videoTitle: "The demo in 1 min 40",
+    timeLabel: "Time saved",
+    minutes: "min",
+    timeLead: "to analyse a real file of 62 doors and 52 pages.",
+    timeNote: "The same work by hand: a day, sometimes several.",
+    withArtemis: "With Artemis",
+    byHand: "By hand",
+    byHandValue: "hours",
+  },
+  demo: {
+    label: "The demo",
+    title: "The tool, from the client's email to the schedule, in 1 min 37.",
     videoLabel: "Artemis demo video, no sound.",
-    videoFallback: "Your browser can't play this video.",
-    videoDownload: "Download the video",
-    dataTitle: "Your documents",
-    dataText:
-      "Your files stay stored on your side. Only the content to be analysed is sent to the AI model, and it isn't used to train models.",
+    caption:
+      "No sound, interface in French. Fictional example: site, PVs and products are made up.",
     viewpointLabel: "Choose your point of view",
     viewpoints: [
       {
@@ -328,16 +400,16 @@ const en: typeof fr = {
         label: "You run the company",
         args: [
           {
-            title: "You answer more requests",
-            text: "Today, for lack of time, you only price some of the requests. With the check prepared for you, you can handle more of them.",
+            title: "More quotes sent",
+            text: "For lack of time, some requests are never priced. With the check prepared, you handle more of them.",
           },
           {
             title: "Your experts get hours back",
-            text: "Your most expensive people move from reading reports to making decisions and talking to customers.",
+            text: "Your most expensive people spend their time on decisions and clients, not on reading PVs.",
           },
           {
             title: "An answer you can defend",
-            text: "Every conclusion points to the report that justifies it. You know why you said yes or no.",
+            text: "Every conclusion points to the PV that supports it. You know why you said yes or no.",
           },
         ],
       },
@@ -346,48 +418,67 @@ const en: typeof fr = {
         label: "You handle the requests",
         args: [
           {
-            title: "No more line-by-line rereading",
-            text: "The tool finds the requirements in the email and the attachments, and checks them against the selected reports.",
+            title: "No more line-by-line reading",
+            text: "The tool finds the requirements in the email and attachments, and compares them with the chosen PVs.",
           },
           {
-            title: "We only ask what matters",
-            text: "A few short questions, on the points where your judgement really counts.",
+            title: "Only the essentials are asked",
+            text: "A few short questions, on the points where your judgement really matters.",
           },
           {
-            title: "The report and the bill of quantities are ready",
-            text: "You review and correct the report and the bill of quantities instead of starting from a blank page.",
+            title: "The report and schedule are ready",
+            text: "You review and correct instead of starting from a blank page.",
           },
         ],
       },
     ],
+    dataTitle: "Your documents",
+    data: "Your files stay stored on your side. Only the content to be analysed is sent to the AI model, and it isn't used to train models.",
   },
   duo: {
-    label: "The two of us",
-    title: "Two people, and you talk to the ones who write the code.",
-    intro:
-      "No salespeople, no subcontracting. We come and see how you work, build a first tool on a real case, and you judge the result.",
+    label: "Who we are",
+    title: "Two engineers. You talk directly to the people who write the code.",
+    intro: "No salesperson between us and you, no subcontracting.",
     people: [
       {
         role: "Backend and infrastructure",
         name: "Axel Hoffmann",
-        bio: "Backend engineer. Rust and TypeScript in production, hosting and security included. Makes sure the tool runs and handles the load.",
+        bio: "Backend engineer. Rust and TypeScript in production, hosting and security included. He makes sure the tool runs, holds the load and that your files stay with you.",
       },
       {
         role: "Artificial intelligence",
         name: "Ilias Ibishev",
-        bio: "Computer engineer specialised in artificial intelligence. Designs the AI side of our tools and keeps it where it actually helps.",
+        bio: "Computer engineer, specialised in artificial intelligence. He designs the AI part of our tools and keeps it where it is really useful.",
+      },
+    ],
+    howLabel: "How we work",
+    how: [
+      {
+        title: "We come and see",
+        text: "A visit to understand the task, on your real documents.",
+      },
+      {
+        title: "A first tool",
+        text: "Built on one of your real cases, not on a mock-up.",
+      },
+      {
+        title: "You judge the results",
+        text: "You keep the tool if the time saved shows.",
       },
     ],
   },
   contact: {
     label: "Contact",
     title: "Send us the task nobody wants to do.",
-    text: "Describe it in three lines. We'll tell you whether it needs AI, and if not, what we'd do instead.",
-    copy: "Copy address",
+    text: "Describe it in three lines. We'll tell you whether AI can help, and if not, what we would do instead.",
+    writeTo: "Write to",
+    by: "By",
+    where: "Where",
+    copy: "Copy the address",
     copied: "Address copied",
     selected: "Address selected",
   },
-  footer: "Le Strict Nécessaire · Brussels",
+  footer: "Le Strict Nécessaire, Brussels",
   legal: {
     link: "Legal notice and privacy",
     title: "Legal notice and privacy",

@@ -2,70 +2,91 @@
 import { translations } from "../i18n/ui";
 
 const t = translations(Astro.currentLocale).refus;
+const strikes = [
+  "M2 9C60 5 120 12 180 7s90 2 116 0",
+  "M2 8C70 11 130 4 190 8s80-1 106 1",
+  "M2 10C50 6 110 10 170 6s96 4 126 1",
+];
 ---
 
-<section id="refus">
-  <div class="intro" data-reveal>
-    <p class="label">{t.label}</p>
+<section class="wrap sec" id="refus">
+  <div class="head">
+    <p class="lbl">{t.label}</p>
     <h2>{t.title}</h2>
   </div>
   <ul class="refus">
-    {t.items.map((item) => (
-      <li data-reveal>
+    {t.items.map((item, i) => (
+      <li>
         <h3>
-          <s data-strike>{item.title}</s>
+          {item.title}
+          <svg
+            viewBox="0 0 300 16"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              class="strike"
+              d={strikes[i]}
+              stroke="#e2412f"
+              stroke-width="3"
+              fill="none"
+              stroke-linecap="round"
+            />
+          </svg>
         </h3>
-        <p>{item.text}</p>
+        <p>{item.why}</p>
+        <p class="instead">
+          <b>{t.instead}</b> {item.instead}
+        </p>
       </li>
     ))}
   </ul>
 </section>
 
 <style>
-  #refus {
-    display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-    gap: 28px clamp(32px, 6vw, 96px);
-    align-items: start;
-  }
-  #refus .intro {
-    position: sticky;
-    top: 32px;
-  }
   .refus {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(20px, 3vw, 44px);
     list-style: none;
     margin: 0;
     padding: 0;
+  }
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-top: 20px;
     border-top: 1px solid var(--line);
   }
-  .refus li {
-    display: grid;
-    gap: 10px;
-    padding-block: 28px;
-    border-bottom: 1px solid var(--line);
+  h3 {
+    position: relative;
+    align-self: flex-start;
+    font-size: 1.6rem;
   }
-  .refus h3 {
-    font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+  h3 svg {
+    position: absolute;
+    left: -4px;
+    top: 50%;
+    width: calc(100% + 8px);
+    height: 16px;
+    transform: translateY(-40%);
+    overflow: visible;
   }
-  .refus s {
-    --strike: 1;
-    padding-inline: 0.08em;
-    text-decoration: none;
-    background: linear-gradient(var(--no), var(--no)) 0 58% /
-      calc(var(--strike) * 100%) 0.11em no-repeat;
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
-  }
-  .refus p {
+  p {
     color: var(--muted);
   }
-
+  .instead {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .instead b {
+    color: var(--wood2);
+    font-weight: 600;
+  }
   @media (max-width: 860px) {
-    #refus {
+    .refus {
       grid-template-columns: minmax(0, 1fr);
-    }
-    #refus .intro {
-      position: static;
     }
   }
 </style>

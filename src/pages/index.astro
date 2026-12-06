@@ -1,8 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
 import Refus from "../components/Refus.astro";
 import Artemis from "../components/Artemis.astro";
+import Demo from "../components/Demo.astro";
 import Duo from "../components/Duo.astro";
 import Contact from "../components/Contact.astro";
 import { getRelativeLocaleUrl } from "astro:i18n";
@@ -17,14 +19,18 @@ const legalUrl = getRelativeLocaleUrl(
 ---
 
 <Base>
-  <Hero />
-  <main class="wrap" id="content" tabindex="-1">
+  <Header />
+  <main id="content" tabindex="-1">
+    <Hero />
     <Refus />
     <Artemis />
+    <Demo />
     <Duo />
     <Contact />
   </main>
-  <footer class="wrap">
-    <span>{t.footer} · <a href={legalUrl}>{t.legal.link}</a></span>
+  <footer class="wrap site-foot">
+    <span>{t.footer}</span>
+    <a href={legalUrl}>{t.legal.link}</a>
   </footer>
+  <script src="../scripts/site.ts"></script>
 </Base>

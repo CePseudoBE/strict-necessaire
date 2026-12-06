@@ -1,445 +1,574 @@
 ---
-import type { ImageMetadata } from "astro";
-import { Image } from "astro:assets";
-import { getRelativeLocaleUrl } from "astro:i18n";
-import desk from "../assets/img/hero.png";
 import { translations } from "../i18n/ui";
 
-const frames = import.meta.glob<{ default: ImageMetadata }>(
-  "../assets/img/tampon/*.png",
-  { eager: true },
-);
-const directions = ["nw", "n", "ne", "w", "c", "e", "sw", "s", "se"];
-const t = translations(Astro.currentLocale);
-const otherLocale = Astro.currentLocale === "en" ? "fr" : "en";
+const t = translations(Astro.currentLocale).hero;
 ---
 
-<header class="hero-band" data-theme="light">
-  <Image
-    class="desk"
-    src={desk}
-    alt=""
-    widths={[640, 960, 1280, 1672]}
-    quality={75}
-    sizes="(min-width: 961px) 114vw, 250vw"
-    loading="eager"
-    fetchpriority="high"
-  />
-  <div class="inner">
-    <nav aria-label={t.nav.label}>
-      <a class="brand" href="#top">
-        Le Strict Nécessaire<span>.</span>
-      </a>
-      <ul>
-        <li>
-          <a class="tab" href="#refus">
-            {t.nav.refus}
-          </a>
-        </li>
-        <li>
-          <a class="tab" href="#artemis">
-            {t.nav.artemis}
-          </a>
-        </li>
-        <li>
-          <a class="tab" href="#nous">
-            {t.nav.duo}
-          </a>
-        </li>
-        <li>
-          <a class="tab" href="#contact">
-            {t.nav.contact}
-          </a>
-        </li>
-      </ul>
-      <a
-        class="tab lang"
-        href={getRelativeLocaleUrl(otherLocale)}
-        hreflang={otherLocale}
-        lang={otherLocale}
-        aria-label={`${t.nav.switchText}, ${t.nav.switchLabel}`}
-      >
-        {t.nav.switchText}
-      </a>
-    </nav>
-
-    <div class="hero" id="top">
-      <div class="hero-text">
-        <p class="label">{t.hero.label}</p>
-        <h1>
-          {t.hero.titleBefore} <mark>{t.hero.titleMark}</mark>{" "}
-          {t.hero.titleAfter}
-        </h1>
-        <p class="lead">{t.hero.lead}</p>
+<section class="wrap hero" id="top">
+  <div class="hero-grid">
+    <h1 id="h1">{t.title}</h1>
+    <div class="hero-side" id="heroSide">
+      <p>{t.lead}</p>
+      <div class="ctas">
         <a class="cta" href="#contact">
-          {t.hero.cta}
+          {t.cta}
         </a>
-      </div>
-
-      <div class="demo">
-        <div class="sheet" role="figure" aria-label={t.hero.demoLabel}>
-          <div class="sheet-head">
-            <span>{t.hero.from}</span>
-            <span>{t.hero.subject}</span>
-          </div>
-          <p class="mail">{t.hero.greeting}</p>
-          <ul class="reqs" id="reqs">
-            {t.hero.requirements.map((requirement) => (
-              <li>
-                <span>
-                  <span class="req">{requirement.text}</span>
-                </span>
-                <span class:list={["verdict", requirement.status]}>
-                  {requirement.verdict}
-                </span>
-              </li>
-            ))}
-          </ul>
-          <div class="stamp" id="stamp">
-            {t.hero.stamp}
-          </div>
-          <div class="sheet-foot">
-            <span>{t.hero.disclaimer}</span>
-            <button class="ghost" id="replay" type="button">
-              {t.hero.replay}
-            </button>
-          </div>
-        </div>
-
-        <div class="tampon" aria-hidden="true">
-          {directions.map((direction) => (
-            <Image
-              src={
-                frames[`../assets/img/tampon/tampon-${direction}.png`].default
-              }
-              alt=""
-              widths={[200, 300, 400]}
-              sizes="(min-width: 961px) 22vw, 150px"
-              loading={direction === "c" ? "eager" : "lazy"}
-              data-lean={direction}
-              class:list={{ on: direction === "c" }}
-            />
-          ))}
-        </div>
+        <a class="cta alt" href="#artemis">
+          {t.ctaArtemis}
+        </a>
       </div>
     </div>
   </div>
-</header>
 
-<script src="../scripts/hero-demo.ts"></script>
-<script src="../scripts/tampon.ts"></script>
+  <div class="bench" role="figure" aria-label={t.benchLabel}>
+    <div class="bench-grid">
+      <div class="drawing">
+        <svg
+          viewBox="0 0 440 560"
+          aria-hidden="true"
+          fill="none"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <defs>
+            <linearGradient id="oak" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#d4904f"></stop>
+              <stop offset=".55" stop-color="#b56f36"></stop>
+              <stop offset="1" stop-color="#8a5024"></stop>
+            </linearGradient>
+            <linearGradient id="glass" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#3d4952"></stop>
+              <stop offset="1" stop-color="#1d2429"></stop>
+            </linearGradient>
+            <linearGradient id="steel" x1="0" x2="1">
+              <stop offset="0" stop-color="#6d6a68"></stop>
+              <stop offset=".5" stop-color="#a19c98"></stop>
+              <stop offset="1" stop-color="#5e5b59"></stop>
+            </linearGradient>
+            <clipPath id="leafClip">
+              <rect
+                id="leafReveal"
+                x="126"
+                y="86"
+                width="188"
+                height="384"
+              ></rect>
+            </clipPath>
+          </defs>
+          <ellipse
+            cx="220"
+            cy="472"
+            rx="170"
+            ry="9"
+            fill="#000"
+            opacity=".35"
+          ></ellipse>
+          <path
+            class="ln"
+            d="M30 470H410"
+            stroke="#bca99a"
+            stroke-width="1.6"
+          ></path>
+          <g stroke="#bca99a" stroke-width=".8" opacity=".45">
+            <path d="M40 470l-10 10M60 470l-10 10M80 470l-10 10M100 470l-10 10M340 470l-10 10M360 470l-10 10M380 470l-10 10M400 470l-10 10"></path>
+          </g>
+          <path
+            id="frame"
+            d="M108 470V68H332V470H318V82H122V470z"
+            fill="url(#steel)"
+            stroke="#2a1f1a"
+            stroke-width="1"
+          ></path>
+          <path
+            class="ln"
+            d="M108 470V68H332V470"
+            stroke="#e3a96d"
+            stroke-width="1.4"
+          ></path>
+          <g clip-path="url(#leafClip)">
+            <rect
+              x="126"
+              y="86"
+              width="188"
+              height="384"
+              fill="url(#oak)"
+              stroke="#5a3215"
+              stroke-width="1.2"
+            ></rect>
+            <g stroke="#6e3c17" stroke-width=".9" opacity=".34">
+              <path d="M134 90c4 60-6 120 2 190s-4 120 0 186M152 90c-5 70 6 130-1 200s5 110 0 176M171 90c3 50-4 110 3 170s-3 140 0 206M268 90c-4 70 5 120-2 190s4 120 0 186M286 90c5 60-5 140 2 200s-4 110 0 176M302 90c-3 80 4 130-2 190s3 120 0 186"></path>
+            </g>
+            <path
+              d="M127 87h186"
+              stroke="#f0c08c"
+              stroke-width="1"
+              opacity=".6"
+            ></path>
+            <rect
+              x="166"
+              y="146"
+              width="108"
+              height="158"
+              fill="#5a3215"
+            ></rect>
+            <rect
+              x="172"
+              y="152"
+              width="96"
+              height="146"
+              fill="url(#glass)"
+            ></rect>
+            <path
+              d="M180 160l24 48M194 160l34 68"
+              stroke="#f2e8dd"
+              stroke-width="1.2"
+              opacity=".22"
+            ></path>
+            <path
+              d="M290 290h20M292 290v12"
+              stroke="#d8d1cb"
+              stroke-width="4"
+            ></path>
+            <rect
+              x="134"
+              y="330"
+              width="30"
+              height="13"
+              rx="1"
+              fill="#e2412f"
+            ></rect>
+            <path
+              d="M138 336h22"
+              stroke="#fff"
+              stroke-width="1.2"
+              opacity=".7"
+            ></path>
+          </g>
+          <rect
+            x="228"
+            y="90"
+            width="78"
+            height="13"
+            rx="2"
+            fill="url(#steel)"
+            stroke="#2a1f1a"
+          ></rect>
+          <path d="M240 103l-28 11" stroke="#a19c98" stroke-width="2.4"></path>
+          <path
+            d="M120 130h8M120 280h8M120 430h8"
+            stroke="#d8d1cb"
+            stroke-width="4"
+          ></path>
+          <g stroke="#bca99a" stroke-width="1">
+            <path class="ln" d="M126 474v34M314 474v34M126 500H314"></path>
+            <path class="ln" d="M104 86H70M104 470H70M80 86V470"></path>
+            <path
+              d="M126 500l8-4v8zM314 500l-8-4v8zM80 86l-4 8h8zM80 470l-4-8h8z"
+              fill="#bca99a"
+            ></path>
+          </g>
+          <g
+            font-family="Barlow Condensed,Arial Narrow,sans-serif"
+            fill="#f2e8dd"
+            stroke="none"
+          >
+            <text x="220" y="494" text-anchor="middle" font-size="15">
+              1030
+            </text>
+            <text
+              x="70"
+              y="282"
+              text-anchor="middle"
+              font-size="15"
+              transform="rotate(-90 70 282)"
+            >
+              2315
+            </text>
+            <text
+              x="220"
+              y="330"
+              text-anchor="middle"
+              font-size="12"
+              opacity=".85"
+            >
+              400 × 600
+            </text>
+          </g>
+          <g
+            font-family="Barlow Condensed,Arial Narrow,sans-serif"
+            font-size="12"
+            font-weight="600"
+            stroke="#e3a96d"
+          >
+            <path class="ln" d="M149 343v33" stroke-width="1"></path>
+            <circle
+              cx="149"
+              cy="388"
+              r="11"
+              fill="#16100d"
+              stroke-width="1.4"
+            ></circle>
+            <text
+              x="149"
+              y="392"
+              text-anchor="middle"
+              stroke="none"
+              fill="#e3a96d"
+            >
+              1
+            </text>
+            <path class="ln" d="M220 506v24" stroke-width="1"></path>
+            <circle
+              cx="220"
+              cy="541"
+              r="11"
+              fill="#16100d"
+              stroke-width="1.4"
+            ></circle>
+            <text
+              x="220"
+              y="545"
+              text-anchor="middle"
+              stroke="none"
+              fill="#e3a96d"
+            >
+              2
+            </text>
+            <path class="ln" d="M274 176h52" stroke-width="1"></path>
+            <circle
+              cx="338"
+              cy="176"
+              r="11"
+              fill="#16100d"
+              stroke-width="1.4"
+            ></circle>
+            <text
+              x="338"
+              y="180"
+              text-anchor="middle"
+              stroke="none"
+              fill="#e3a96d"
+            >
+              3
+            </text>
+            <path class="ln" d="M306 96h44" stroke-width="1"></path>
+            <circle
+              cx="362"
+              cy="96"
+              r="11"
+              fill="#16100d"
+              stroke-width="1.4"
+            ></circle>
+            <text
+              x="362"
+              y="100"
+              text-anchor="middle"
+              stroke="none"
+              fill="#e3a96d"
+            >
+              4
+            </text>
+            <path class="ln" d="M296 420h54" stroke-width="1"></path>
+            <circle
+              cx="362"
+              cy="420"
+              r="11"
+              fill="#16100d"
+              stroke-width="1.4"
+            ></circle>
+            <text
+              x="362"
+              y="424"
+              text-anchor="middle"
+              stroke="none"
+              fill="#e3a96d"
+            >
+              5
+            </text>
+          </g>
+          <g stroke-width="3.2">
+            <path class="mark" d="M164 384l6 8 14-18" stroke="#e3a96d"></path>
+            <path class="mark" d="M234 536l6 8 14-18" stroke="#e3a96d"></path>
+            <path
+              class="mark"
+              d="M222 136c-62-2-78 34-78 92s18 92 78 92 76-36 76-94-22-92-88-88"
+              stroke="#ff6a52"
+            ></path>
+            <path
+              class="mark"
+              d="M220 82l94 30M314 82l-94 30"
+              stroke="#ff6a52"
+            ></path>
+            <path class="mark" d="M376 414l6 8 14-18" stroke="#e3a96d"></path>
+          </g>
+        </svg>
+      </div>
+
+      <div class="req">
+        <span class="fict">{t.fictional}</span>
+        <div class="mail">
+          <span>
+            <b>{t.subjectLabel}</b> {t.subject}
+          </span>
+          <span>
+            <b>{t.fromLabel}</b> {t.from}
+          </span>
+        </div>
+        <p class="hello">{t.greeting}</p>
+        <ol id="reqs">
+          {t.requirements.map((r, i) => (
+            <li>
+              <span class="n">{i + 1}</span>
+              <span class="t">{r.text}</span>
+              <span class={`v ${r.status}`}>{r.verdict}</span>
+            </li>
+          ))}
+        </ol>
+        <div class="verdict">
+          <span class="stamp" id="stamp">
+            {t.stamp}
+          </span>
+          <button class="replay" id="replay" type="button">
+            {t.replay}
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="bench-foot">
+      {t.foot.map((f) => (
+        <div>
+          <b>{f.title}</b>
+          {f.text}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
 
 <style>
-  .hero-band {
-    container: hero / inline-size;
-    position: relative;
-    isolation: isolate;
-    overflow: clip;
-    background: linear-gradient(#f8ebdb 55%, #dcc6af);
-    color: var(--ink);
-  }
-  .desk {
-    position: absolute;
-    inset: 0 auto auto 0;
-    z-index: -1;
-    width: 250%;
-    max-width: none;
-    height: auto;
-    mask-image: linear-gradient(#000 60%, transparent);
-  }
-  .inner {
-    display: flex;
-    flex-direction: column;
-    width: min(1120px, 100% - 2 * clamp(16px, 5vw, 56px));
-    margin-inline: auto;
-    padding-bottom: clamp(56px, 8vw, 104px);
-  }
-
-  nav {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    gap: 12px 6px;
-    align-items: start;
-  }
-  .brand {
-    margin-top: 18px;
-    font-family: var(--display);
-    font-weight: 800;
-    font-size: 1.3rem;
-    text-decoration: none;
-    letter-spacing: -0.01em;
-  }
-  .brand span {
-    color: var(--stamp);
-  }
-  nav ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .tab {
-    display: block;
-    padding: 22px 16px 10px;
-    border-radius: 0 0 3px 3px;
-    background: var(--paper);
-    box-shadow: 0 2px 6px -2px rgb(60 40 20 / 0.35);
-    font-weight: 600;
-    text-decoration: none;
-    translate: 0 -6px;
-    transition: translate 0.2s;
-  }
-  .tab:hover {
-    translate: 0 0;
-  }
-
   .hero {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 72px;
-    margin-top: clamp(32px, 6vw, 72px);
+    padding-top: clamp(36px, 6vw, 80px);
   }
-  .hero-text {
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    gap: clamp(24px, 4vw, 64px);
+    align-items: end;
+  }
+  .hero-side {
     display: flex;
     flex-direction: column;
     gap: 24px;
-  }
-  .hero-text .label {
-    color: var(--ink);
-  }
-  .hero-text .lead {
-    font-size: 1.2rem;
-  }
-  .cta {
-    display: inline-block;
-    align-self: flex-start;
-    font-family: var(--display);
-    font-weight: 600;
-    text-decoration: none;
-    background: var(--ink);
-    color: var(--bg);
-    padding: 14px 22px;
-    border-radius: 2px;
-  }
-  .cta:hover {
-    background: var(--hl);
-    color: var(--on-hl);
-  }
-
-  .demo {
-    position: relative;
-  }
-  .sheet {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    padding: clamp(18px, 3vw, 30px);
-    background:
-      linear-gradient(rgb(228 236 223 / 0.84), rgb(228 236 223 / 0.84)),
-      var(--texture) center / 600px;
-    transform: rotate(-1.2deg);
-    box-shadow:
-      0 1px 2px rgb(60 40 20 / 0.2),
-      0 18px 40px -18px rgb(60 40 20 / 0.5);
-  }
-  .sheet-head {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 16px;
-    justify-content: space-between;
-    font-family: var(--mono);
-    font-size: 0.78em;
-    color: var(--muted);
-    border-bottom: 1px dashed color-mix(in srgb, var(--ink) 25%, transparent);
     padding-bottom: 12px;
   }
-  .reqs {
+  .hero-side p {
+    font-size: clamp(1.08rem, 1.5vw, 1.24rem);
+    color: var(--muted);
+  }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 22px;
+    background: var(--red);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 3px;
+    transition:
+      background 0.2s,
+      transform 0.2s;
+  }
+  .cta:hover {
+    background: var(--red2);
+    transform: translateY(-2px);
+  }
+  .cta.alt {
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+  .cta.alt:hover {
+    border-color: var(--wood2);
+  }
+  @media (max-width: 900px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .bench {
+    margin-top: clamp(32px, 4.5vw, 56px);
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    background:
+      radial-gradient(
+        ellipse 60% 70% at 26% 30%,
+        rgb(227 169 109 / 0.16),
+        transparent 70%
+      ),
+      linear-gradient(rgb(242 232 221 / 0.04) 1px, transparent 1px) 0 0 / 24px
+        24px,
+      linear-gradient(90deg, rgb(242 232 221 / 0.04) 1px, transparent 1px) 0 0 /
+        24px 24px,
+      var(--bg2);
+  }
+  .bench-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(12px, 3vw, 44px);
+    padding: clamp(18px, 3vw, 44px);
+  }
+  .drawing svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 590px;
+  }
+  .req {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 22px clamp(18px, 2.4vw, 30px) 18px;
+    align-self: center;
+    box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.7);
+  }
+  .fict {
+    display: inline-block;
+    font: 600 0.9rem var(--display);
+    color: var(--bg);
+    background: var(--wood2);
+    padding: 2px 9px;
+    border-radius: 2px;
+    margin-bottom: 12px;
+  }
+  .mail {
+    color: var(--muted);
+    font-size: 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .mail b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .hello {
+    margin: 14px 0 6px;
+  }
+  ol {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
   }
-  .reqs li {
+  li {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 6px 14px;
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    gap: 10px;
     align-items: baseline;
+    padding: 11px 0;
+    border-bottom: 1px dashed var(--line);
   }
-  .req {
-    --p: 1;
-    background-image: linear-gradient(var(--hl), var(--hl));
-    background-repeat: no-repeat;
-    background-size: calc(var(--p) * 100%) 100%;
-    color: color-mix(in srgb, var(--on-hl) calc(var(--p) * 100%), var(--ink));
-    padding: 0.05em 0.25em;
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
+  li:last-child {
+    border-bottom: 0;
+  }
+  .n {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border: 1.5px solid var(--wood2);
+    color: var(--wood2);
+    border-radius: 50%;
+    font: 600 0.8rem/1 var(--display);
+  }
+  .t {
+    font-weight: 500;
+  }
+  .v {
+    font: 0.88rem/1.3 var(--mono);
+    text-align: right;
+  }
+  .v.ok {
+    color: var(--wood2);
+  }
+  .v.no {
+    color: var(--red2);
   }
   .verdict {
-    font-family: var(--mono);
-    font-size: 0.76em;
-    white-space: nowrap;
-  }
-  .verdict.ok {
-    color: var(--ok);
-  }
-  .verdict.warn {
-    color: var(--warn);
-  }
-  .verdict.no {
-    color: var(--no);
-  }
-  .stamp {
-    align-self: flex-end;
-    margin-top: auto;
-    font-family: var(--mono);
-    font-weight: 500;
-    font-size: 0.8em;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--stamp);
-    border: 2px solid var(--stamp);
-    border-radius: 4px;
-    padding: 8px 12px;
-    transform: rotate(-4deg);
-  }
-  .sheet-foot {
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px 16px;
     justify-content: space-between;
     align-items: center;
-    font-size: 0.8em;
+    gap: 12px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+  .stamp {
+    font: 700 1.02rem/1 var(--display);
+    color: var(--red2);
+    border: 2px solid var(--red2);
+    padding: 8px 12px;
+    transform: rotate(-3deg);
+  }
+  .replay {
+    background: none;
+    border: 1px solid var(--line);
+    min-height: 40px;
+    padding: 0 14px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    border-radius: 3px;
+  }
+  .replay:hover {
+    border-color: var(--wood2);
+  }
+  .bench-foot {
+    display: flex;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--line);
+    background: rgb(22 16 13 / 0.6);
+  }
+  .bench-foot div {
+    padding: 11px 18px;
+    border-right: 1px solid var(--line);
+    font-size: 0.86rem;
     color: var(--muted);
   }
-
-  .tampon {
-    position: absolute;
-    right: -12px;
-    top: -92px;
-    width: 150px;
-    aspect-ratio: 1;
-    pointer-events: none;
+  .bench-foot b {
+    display: block;
+    font: 600 1.02rem var(--display);
+    color: var(--ink);
   }
-  .tampon img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+  .bench-foot div:last-child {
+    border-right: 0;
+    margin-left: auto;
   }
-  .tampon img:not(.on) {
-    visibility: hidden;
-  }
-
-  @container hero (width > 960px) {
-    .desk,
-    .inner {
-      --u: min(1cqw, 1.55svh, 16px);
-    }
-    .desk {
-      left: calc(100cqw - 100 * var(--u));
-      width: calc(114 * var(--u));
-      mask-image: linear-gradient(to right, transparent, #000 8%);
-    }
-    .inner {
-      min-height: calc(62 * var(--u));
-    }
-    .hero-text {
-      width: calc(
-        100cqw - 53 * var(--u) -
-          max(clamp(16px, 5cqw, 56px), (100cqw - 1120px) / 2)
-      );
-    }
-    .hero-text h1 {
-      font-size: clamp(2.7rem, 6.2 * var(--u), 6.2rem);
-    }
-    .demo {
-      position: absolute;
-      left: calc(100cqw - 49.3 * var(--u));
-      top: calc(7.7 * var(--u));
-      width: calc(45 * var(--u));
-    }
-    .sheet {
-      min-height: calc(52 * var(--u));
-      padding: calc(3.2 * var(--u));
-      font-size: clamp(1rem, 1.6 * var(--u), 1.35rem);
-      transform: rotate(-1.7deg);
-    }
-    .reqs li {
-      grid-template-columns: max-content minmax(0, 1fr);
-    }
-    .req {
-      white-space: nowrap;
-    }
-    .verdict {
-      justify-self: end;
-      text-align: right;
-      white-space: normal;
-    }
-    .tampon {
-      left: calc(-14 * var(--u));
-      right: auto;
-      top: calc(30 * var(--u));
-      width: calc(22 * var(--u));
-    }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    :global(.js) .req {
-      --p: 0;
-    }
-    :global(.js) .verdict,
-    :global(.js) .stamp {
-      visibility: hidden;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .tab {
-      transition: none;
-    }
-  }
-  @media (hover: none), (pointer: coarse) {
-    .tampon img:not(.on) {
-      display: none;
-    }
-  }
-  @media (max-width: 600px) {
-    nav {
-      grid-template-columns: minmax(0, 1fr) auto;
-      grid-template-areas: "tabs tabs" "brand lang";
-      row-gap: 20px;
-    }
-    nav ul {
-      grid-area: tabs;
-      gap: 4px;
-    }
-    .tab {
-      padding: 20px 8px 7px;
-      font-size: 0.82rem;
-    }
-    .brand {
-      grid-area: brand;
-      align-self: center;
-      margin-top: 0;
-    }
-    .lang {
-      grid-area: lang;
-      padding: 6px 10px;
-      border-radius: 3px;
-      translate: none;
-    }
-  }
-  @media (max-width: 480px) {
-    .reqs li {
+  @media (max-width: 880px) {
+    .bench-grid {
       grid-template-columns: minmax(0, 1fr);
     }
-    .verdict {
-      white-space: normal;
+    .drawing svg {
+      max-height: 440px;
+    }
+  }
+  @media (max-width: 520px) {
+    .bench-foot div:nth-child(n + 3) {
+      display: none;
+    }
+    li {
+      grid-template-columns: 28px minmax(0, 1fr);
+    }
+    .v {
+      grid-column: 2;
+      text-align: left;
     }
   }
 </style>

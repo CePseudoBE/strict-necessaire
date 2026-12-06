@@ -1,48 +1,24 @@
-:root,
-[data-theme="light"] {
-  color-scheme: light;
-  --bg: #e6ede7;
-  --paper: #f7faf6;
-  --ink: #12241d;
-  --muted: #55685f;
-  --line: #c3d0c7;
-  --stamp: #4a32c8;
-  --hl: #f3e94b;
-  --on-hl: #12241d;
-  --ok: #1d7a4c;
-  --warn: #8f5b00;
-  --no: #b3311f;
+/* The workshop at night: very dark brown, warm wood, fire red, cream text. One palette, light or dark system theme alike. */
+:root {
+  color-scheme: dark;
+  --bg: #16100d;
+  --bg2: #1f1713;
+  --bg3: #2a1f1a;
+  --paper: #1f1713;
+  --ink: #f2e8dd;
+  --muted: #bca99a;
+  --line: #3d2f28;
+  --wood: #c07a3e;
+  --wood2: #e3a96d;
+  --red: #e2412f;
+  --red2: #ff6a52;
+  --stamp: #e3a96d;
+  --hl: #e3a96d;
+  --on-hl: #16100d;
+  --ok: #e3a96d;
+  --warn: #ff6a52;
+  --no: #ff6a52;
   --display: var(--font-display);
   --body: var(--font-body);
   --mono: var(--font-mono);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0f1a16;
-    --paper: #16241f;
-    --ink: #e6eee8;
-    --muted: #93a69c;
-    --line: #2a3b34;
-    --stamp: #a894ff;
-    --hl: #e8de3a;
-    --on-hl: #17200f;
-    --ok: #5fd39a;
-    --warn: #f0b44c;
-    --no: #ff8a78;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0f1a16;
-  --paper: #16241f;
-  --ink: #e6eee8;
-  --muted: #93a69c;
-  --line: #2a3b34;
-  --stamp: #a894ff;
-  --hl: #e8de3a;
-  --on-hl: #17200f;
-  --ok: #5fd39a;
-  --warn: #f0b44c;
-  --no: #ff8a78;
-  color-scheme: dark;
 }

@@ -1,63 +1,136 @@
 ---
 import { translations } from "../i18n/ui";
 
-const t = translations(Astro.currentLocale).contact;
+const t = translations(Astro.currentLocale);
+const email = "ibishev@artemis-tech.be";
 ---
 
-<section class="contact" id="contact" data-reveal>
-  <p class="label">{t.label}</p>
-  <h2>{t.title}</h2>
-  <p>{t.text}</p>
-  <div class="addr">
-    <a id="mail" href="mailto:ibishev@artemis-tech.be">
-      ibishev@artemis-tech.be
-    </a>
-    <button
-      class="ghost"
-      id="copy"
-      type="button"
-      data-copied={t.copied}
-      data-selected={t.selected}
-    >
-      {t.copy}
-    </button>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="lbl">{t.contact.label}</p>
+    <h2>{t.contact.title}</h2>
+    <p class="lead">{t.contact.text}</p>
+    <div class="cartouche">
+      <div class="big">
+        <small>{t.contact.writeTo}</small>
+        <div class="row">
+          <a id="mail" href={`mailto:${email}`}>
+            {email}
+          </a>
+          <button
+            class="copy"
+            id="copy"
+            type="button"
+            data-copied={t.contact.copied}
+            data-selected={t.contact.selected}
+          >
+            {t.contact.copy}
+          </button>
+        </div>
+      </div>
+      <div>
+        <small>{t.contact.by}</small>
+        <span>A. Hoffmann, I. Ibishev</span>
+      </div>
+      <div>
+        <small>{t.contact.where}</small>
+        <span>{t.meta.city}</span>
+      </div>
+    </div>
   </div>
 </section>
 
-<script src="../scripts/copy-email.ts"></script>
-
 <style>
   .contact {
-    background: var(--ink);
-    color: var(--bg);
-    padding: clamp(28px, 6vw, 72px);
-    gap: 24px;
+    margin-top: clamp(96px, 12vw, 170px);
+    padding-block: clamp(64px, 9vw, 120px);
+    background:
+      radial-gradient(
+        ellipse 70% 90% at 85% 0%,
+        rgb(192 122 62 / 0.22),
+        transparent 70%
+      ),
+      var(--bg2);
+    border-top: 1px solid var(--line);
   }
-  .contact h2 {
-    max-width: 15ch;
-    font-size: clamp(2.2rem, 6vw, 4.4rem);
+  h2 {
+    font-size: clamp(2.8rem, 7.4vw, 6rem);
+    max-width: 14ch;
   }
-  .contact .label {
-    color: var(--bg);
-    opacity: 0.7;
+  .lead {
+    font-size: 1.18rem;
+    color: var(--muted);
+    margin-top: 20px;
   }
-  .addr {
+  .cartouche {
+    margin-top: 44px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: 1px solid var(--wood);
+    background: var(--bg);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .cartouche > div {
+    padding: 12px 18px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  small {
+    font: 600 0.9rem var(--display);
+    color: var(--muted);
+  }
+  .big {
+    grid-column: 1 / -1;
+    border-right: 0 !important;
+    padding: 26px 22px !important;
+    gap: 14px !important;
+  }
+  .big a {
+    font: 700 clamp(1.5rem, 4.8vw, 3.2rem)/1.05 var(--display);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    align-self: flex-start;
+    background: linear-gradient(var(--red), var(--red)) 0 100% / 100% 3px
+      no-repeat;
+    padding-bottom: 4px;
+  }
+  .row {
     display: flex;
     flex-wrap: wrap;
-    gap: 16px 20px;
+    gap: 14px;
     align-items: center;
-    margin-top: 8px;
   }
-  .addr a {
-    min-width: 0;
-    font-family: var(--mono);
-    font-size: clamp(1.1rem, 3.6vw, 2rem);
-    text-decoration: none;
-    border-bottom: 2px solid var(--hl);
-    overflow-wrap: anywhere;
+  .copy {
+    background: var(--red);
+    border: 0;
+    color: #fff;
+    min-height: 44px;
+    padding: 0 18px;
+    font: 600 1.02rem var(--display);
+    border-radius: 3px;
   }
-  .contact .ghost {
-    border-color: var(--bg);
-    color: var(--bg);
+  .copy:hover {
+    background: var(--red2);
+  }
+  .cartouche > div:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+  .cartouche > div:last-child {
+    border-right: 0;
+  }
+  @media (max-width: 640px) {
+    .cartouche {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .cartouche > div {
+      border-right: 0;
+    }
+    .cartouche > div:nth-last-child(2) {
+      border-bottom: 1px solid var(--line);
+    }
   }
 </style>

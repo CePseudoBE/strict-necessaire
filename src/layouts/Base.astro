@@ -4,8 +4,6 @@ import { getAbsoluteLocaleUrl } from "astro:i18n";
 import "../styles/tokens.css";
 import iconSource from "../assets/img/icone.png";
 import ogSource from "../assets/img/og.png";
-import paperTexture from "../assets/img/texture.png";
-import Cursor from "../components/Cursor.astro";
 import { translations, ui } from "../i18n/ui";
 
 interface Props {
@@ -28,13 +26,12 @@ const og = await getImage({
   height: 630,
   background: "#e3c7a8",
 });
-const texture = await getImage({ src: paperTexture, width: 600 });
 const icon = await getImage({ src: iconSource, width: 64, format: "png" });
 const touchIcon = await getImage({
   src: iconSource,
   width: 180,
   format: "png",
-  background: "#e6ede7",
+  background: "#16100d",
 });
 
 const profiles: Record<string, string[]> = {
@@ -112,16 +109,7 @@ const structuredData = {
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={t.meta.ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="theme-color"
-      content="#e6ede7"
-      media="(prefers-color-scheme: light)"
-    />
-    <meta
-      name="theme-color"
-      content="#0f1a16"
-      media="(prefers-color-scheme: dark)"
-    />
+    <meta name="theme-color" content="#16100d" />
     <link rel="icon" type="image/png" href={icon.src} />
     <link rel="apple-touch-icon" href={touchIcon.src} />
     <link rel="sitemap" href={new URL("sitemap.xml", home).href} />
@@ -137,41 +125,39 @@ const structuredData = {
       set:html={JSON.stringify(structuredData)}
     />
   </head>
-  <body style={`--texture: url(${texture.src})`}>
+  <body>
     <a class="skip-link" href="#content">
       {t.skipLink}
     </a>
     <slot />
-    <Cursor />
-    <script src="../scripts/reveal.ts"></script>
   </body>
 </html>
 
 <style is:global>
   * {
     box-sizing: border-box;
+    min-width: 0;
+  }
+  html {
+    scroll-padding-top: 24px;
   }
   body {
+    margin: 0;
     background: var(--bg);
     color: var(--ink);
-    font-family: var(--body);
-    font-size: 17px;
-    line-height: 1.55;
-    margin: 0;
-    padding-bottom: 64px;
-  }
-  .wrap {
-    width: min(1120px, 100% - 2 * clamp(16px, 5vw, 56px));
-    margin: clamp(64px, 10vw, 120px) auto 0;
-    display: flex;
-    flex-direction: column;
-    gap: clamp(64px, 10vw, 120px);
+    font: 17px/1.6 var(--body);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
   }
   a {
     color: inherit;
   }
+  img {
+    max-width: 100%;
+    display: block;
+  }
   :focus-visible {
-    outline: 3px solid var(--stamp);
+    outline: 2px solid var(--wood2);
     outline-offset: 3px;
   }
   /* main only takes focus as the skip-link target, it is not a control */
@@ -182,71 +168,55 @@ const structuredData = {
   h2,
   h3 {
     font-family: var(--display);
-    text-wrap: balance;
     margin: 0;
     line-height: 1.02;
-    letter-spacing: -0.02em;
+    text-wrap: balance;
+    font-weight: 700;
+    letter-spacing: -0.01em;
   }
   h1 {
-    font-size: clamp(2.7rem, 8.5vw, 6.2rem);
-    font-weight: 800;
+    font-size: clamp(3rem, 6.6vw, 6rem);
   }
   h2 {
-    font-size: clamp(1.9rem, 4.6vw, 3.2rem);
-    font-weight: 800;
+    font-size: clamp(2.4rem, 5.4vw, 4rem);
   }
   h3 {
-    font-size: 1.25rem;
+    font-size: 1.4rem;
     font-weight: 600;
-    letter-spacing: -0.01em;
-    line-height: 1.2;
+    line-height: 1.15;
   }
   p {
     margin: 0;
     max-width: 62ch;
-  }
-  .label {
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.09em;
-    color: var(--muted);
-  }
-  ::selection {
-    background: var(--hl);
-    color: var(--on-hl);
-  }
-  mark {
-    background: var(--hl);
-    color: var(--on-hl);
-    padding: 0.05em 0.2em;
-    border-radius: 2px;
   }
   button {
     font: inherit;
     color: inherit;
     cursor: pointer;
   }
-  .ghost {
-    background: none;
-    border: 1px solid var(--line);
-    padding: 6px 12px;
-    border-radius: 2px;
-    font-family: var(--mono);
-    font-size: 0.78rem;
+  .wrap {
+    width: min(1220px, 100% - 2 * clamp(16px, 4vw, 56px));
+    margin-inline: auto;
   }
-  .ghost:hover {
-    border-color: var(--ink);
+  .lbl {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--wood2);
   }
-  section {
+  .sec {
+    padding-top: clamp(96px, 12vw, 170px);
+  }
+  .head {
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: 16px;
+    margin-bottom: clamp(36px, 5vw, 60px);
+    max-width: 820px;
   }
-  .intro {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
+  .head p:not(.lbl) {
+    font-size: 1.14rem;
+    color: var(--muted);
   }
   .skip-link {
     position: absolute;
@@ -260,9 +230,21 @@ const structuredData = {
   .skip-link:focus {
     top: 16px;
   }
-  footer {
-    font-family: var(--mono);
-    font-size: 0.78rem;
+  .site-foot {
+    padding: 22px 0 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    justify-content: space-between;
     color: var(--muted);
+    font-size: 0.9rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
   }
 </style>
