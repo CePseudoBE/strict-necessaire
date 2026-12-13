@@ -16,12 +16,12 @@ const t = translations(Astro.currentLocale).demo;
         playsinline
         muted
         preload="none"
-        poster="/artemis-demo.jpg"
+        poster={t.poster}
         width="1280"
         height="720"
         aria-label={t.videoLabel}
       >
-        <source src="/artemis-demo.mp4" type="video/mp4" />
+        <source src={t.video} type="video/mp4" />
       </video>
     </div>
     <figcaption>{t.caption}</figcaption>
