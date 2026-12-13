@@ -143,6 +143,8 @@ const fr = {
     label: "La démo",
     title: "L'outil, du mail du client au bordereau, en 1 min 37.",
     videoLabel: "Vidéo de démonstration d'Artemis, sans son.",
+    video: "/artemis-demo.mp4",
+    poster: "/artemis-demo.jpg",
     caption: "Sans son. Exemple fictif : chantier, PV et produits inventés.",
     viewpointLabel: "Choisir votre point de vue",
     viewpoints: [
@@ -391,8 +393,9 @@ const en: typeof fr = {
     label: "The demo",
     title: "The tool, from the client's email to the schedule, in 1 min 37.",
     videoLabel: "Artemis demo video, no sound.",
-    caption:
-      "No sound, interface in French. Fictional example: site, PVs and products are made up.",
+    video: "/artemis-demo-en.mp4",
+    poster: "/artemis-demo-en.jpg",
+    caption: "No sound. Fictional example: site, PVs and products are made up.",
     viewpointLabel: "Choose your point of view",
     viewpoints: [
       {
