@@ -141,7 +141,7 @@ const fr = {
   },
   demo: {
     label: "La démo",
-    title: "L'outil, du mail du client au bordereau, en 1 min 37.",
+    title: "L'outil, du mail du client au bordereau, en 1 min 19.",
     videoLabel: "Vidéo de démonstration d'Artemis, sans son.",
     video: "/artemis-demo.mp4",
     poster: "/artemis-demo.jpg",
@@ -391,7 +391,7 @@ const en: typeof fr = {
   },
   demo: {
     label: "The demo",
-    title: "The tool, from the client's email to the schedule, in 1 min 37.",
+    title: "The tool, from the client's email to the schedule, in 1 min 19.",
     videoLabel: "Artemis demo video, no sound.",
     video: "/artemis-demo-en.mp4",
     poster: "/artemis-demo-en.jpg",
