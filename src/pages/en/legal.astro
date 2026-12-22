@@ -1,9 +1,30 @@
 ---
 import Base from "../../layouts/Base.astro";
-import Legal from "../../components/Legal.astro";
-import { ui } from "../../i18n/ui";
 ---
 
-<Base title={`${ui.en.legal.title} · Le Strict Nécessaire`} noindex>
-  <Legal />
+<Base locale="en" title="Legal notice and privacy · Artemis" noindex>
+  <main class="plain">
+    <h1>Legal notice and privacy</h1>
+    <h2>Who publishes this site</h2>
+    <p>
+      This site is published by Axel Hoffmann and Ilias Ibishev, in Brussels.
+      There is no company yet. Contact: ibishev@artemis-tech.be
+    </p>
+    <h2>Your data on this site</h2>
+    <p>
+      This site sets no cookies and has no form or audience measurement. If you
+      write to us, your message is only used to reply to you.
+    </p>
+    <h2>Your documents in Artemis</h2>
+    <p>
+      Your files stay stored with you. Only the content to analyse is sent to
+      the AI model, and it is not used to train models.
+    </p>
+
+    <p>
+      <a class="leaf" href="/en/">
+        <span>Back to the home page</span>
+      </a>
+    </p>
+  </main>
 </Base>

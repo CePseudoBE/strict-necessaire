@@ -1,8 +1,8 @@
 import type { APIRoute } from "astro";
 import { getAbsoluteLocaleUrl } from "astro:i18n";
-import { ui } from "../i18n/ui";
+import { locales as pages } from "../site";
 
-const locales = Object.keys(ui);
+const locales = Object.keys(pages);
 
 export const GET: APIRoute = () => {
   const alternates = locales
