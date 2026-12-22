@@ -147,8 +147,7 @@ const doCaps = (t) => {
     const on = t >= c.a && t < c.b + 0.4;
     c.d.style.display = on ? "" : "none";
     if (!on) continue;
-    c.d.style.color =
-      c.a > 10 && c.a < 12 ? (t > 13.35 ? "#f2f1ea" : INK) : INK;
+    c.d.style.color = c.a > 10 && c.a < 12 ? INK : INK;
     c.s.forEach((s, i) => {
       const k = out((t - c.a - i * 0.12) / 0.85),
         o = inn((t - c.b - i * 0.05) / 0.32);
@@ -379,6 +378,9 @@ const S = {
     }
     return p;
   },
+  mark(t) {
+    return S.logo(t).map(([x, y, r, c]) => [x, y + 80, r, c]);
+  },
   tick(t) {
     const p = [],
       x = 1330,
@@ -445,6 +447,7 @@ const SH = [
   [5.2, 1.3, S.doors()],
   [6.9, 1.3, S.clock],
   [10.4, 1.2, S.mails],
+  [14.2, 1.5, S.mark],
   [29.3, 1.0, S.read],
   [51, 1.0, S.refs],
   [54.2, 1.1, S.tick],
@@ -452,7 +455,8 @@ const SH = [
   [73, 1.4, S.logo],
 ];
 const SHOW = [
-  [0, 14.4],
+  [0, 14.15],
+  [14.2, 18.2],
   [29.3, 33.4],
   [51, 57.6],
   [67.3, 80],
@@ -484,42 +488,23 @@ const disc = (list) => {
 const points = (t) => {
   tt = t;
   cx.clearRect(0, 0, 1920, 1080);
-  const night = seg(t, 12.8, 14.3);
-  if (night > 0 && t < 21) {
-    const g = 24,
-      a = [];
-    for (let j = 0; j < 46; j++)
-      for (let i = -1; i < 82; i++) {
-        const x = (i + (j % 2) / 2) * g,
-          y = j * g,
-          w =
-            Math.sin(x * 0.006 + t * 1.4) * 90 +
-            Math.sin(x * 0.017 - t * 2) * 46,
-          k = clamp((y - mix(1500, -420, night) + w) / 420),
-          r = Math.pow(k, 1.2) * g * 0.8;
-        if (r > 0.5) a.push([x, y, r]);
-      }
-    disc([["#080504", a]]);
-    if (night >= 1) {
-      cx.fillStyle = "#080504";
-      cx.fillRect(0, 0, 1920, 1080);
-    }
-  }
   if (!SHOW.some(([a, b]) => t >= a && t < b)) return;
   let q = 0;
   for (let i = 0; i < SH.length; i++) if (t >= SH[i][0]) q = i;
   const [t0, d, f] = SH[q],
-    first = [0, 5, 6, 8].includes(q),
+    first = [0, 5, 6, 7, 9].includes(q),
     k = (t - t0) / d,
     B = full(f, t),
     A = k >= 1.02 ? null : first ? null : full(SH[q - 1][2], t);
   const by = new Map(),
     fade =
-      t > 33 && t < 34
-        ? 1 - seg(t, 33, 33.35)
-        : t > 57.1 && t < 58
-          ? 1 - seg(t, 57.1, 57.5)
-          : 1;
+      t > 17.6 && t < 18.3
+        ? 1 - seg(t, 17.7, 18.1)
+        : t > 33 && t < 34
+          ? 1 - seg(t, 33, 33.35)
+          : t > 57.1 && t < 58
+            ? 1 - seg(t, 57.1, 57.5)
+            : 1;
   for (let i = 0; i < N; i++) {
     let [x, y, r, c, n] = B[i];
     if (k < 1.02) {
@@ -552,111 +537,13 @@ const points = (t) => {
     by.get(c).push([x, y, r]);
   }
   disc(by);
-  if (q === 5) {
+  if (q === 6) {
     const e = seg(t, 30.3, 32.9);
     if (e > 0 && e < 1) {
       cx.fillStyle = EMB;
       cx.fillRect(mix(60, 1880, io(e)), 330, 5, 750);
     }
   }
-};
-
-/* ---- the fire and its door ---- */
-const fire = Fire($("#fire"));
-fire.resize();
-let ft = -1;
-const door = $("#door"),
-  [dl, dr] = document.querySelectorAll(".lf");
-$("#dp").innerHTML = tr(
-  "Vos portes coupe-feu,<br>vérifiées une par une.",
-  "Your fire doors,<br>checked one by one.",
-);
-const F0 = 13.6,
-  OPEN = 18.85,
-  THRU = 21;
-const flames = (t) => {
-  const on = t >= F0 && t < THRU;
-  $("#fire").style.display = on ? "" : "none";
-  door.style.display = on ? "" : "none";
-  $("#room").style.display = on ? "" : "none";
-  if (!on) {
-    ft = -1;
-    return;
-  }
-  const p = io(seg(t, OPEN, THRU)),
-    sp = (a, b) => io((p - a) / (b - a)),
-    max = Math.max(1920 / 800, (2 * (1080 - 465)) / 930) * 1.14,
-    s = 1 + (max - 1) * Math.pow(sp(0.26, 0.95), 1.5),
-    a = 100 * sp(0.04, 0.62),
-    rise = (1 - out(seg(t, 14.1, 15.3))) * 960;
-  const X = 960,
-    Y = 1080 - 465 + rise,
-    r = {
-      left: X - 400 * s,
-      right: X + 400 * s,
-      top: Y - 465 * s,
-      bottom: Y + 465 * s,
-    };
-  if (ft < 0) {
-    fire.goal.src = 1;
-    fire.goal.edge = 1.05;
-    fire.goal.cold = 0.5;
-    fire.goal.dim = 1;
-    fire.snap();
-    fire.warm(90);
-  }
-  fire.obstacle(r);
-  fire.goal.dim = io(seg(t, 14.0, 14.9));
-  fire.goal.edge = 1.1 * (1 - sp(0.1, 0.4));
-  fire.snap();
-  if (t > OPEN + 0.1 && t < OPEN + 1) fire.gust(0.9);
-  const lx = 400 + 460 * Math.sin((t - 14) * 1.15),
-    ly = 330 - 200 * Math.cos((t - 14) * 0.8);
-  if (t > 15.2 && t < OPEN)
-    fire.pointer(
-      1530 + 190 * Math.sin(t * 2.1),
-      640 + 170 * Math.cos(t * 1.7),
-      14 * Math.cos(t * 2.1),
-      -9 * Math.sin(t * 1.7),
-      true,
-    );
-  else fire.leave();
-  if (ft !== t) {
-    fire.step(1 / 60);
-    fire.step(1 / 60);
-    ft = t;
-  }
-  fire.draw();
-  $("#fire").style.opacity = io(seg(t, 13.9, 14.5));
-  door.style.transform = `translateY(${rise}px) scale(${s})`;
-  dl.style.transform = `rotateY(${a}deg)`;
-  dr.style.transform = `rotateY(${-a}deg)`;
-  dl.style.filter = dr.style.filter = `brightness(${1 + a / 60})`;
-  const fl = 0.82 + 0.12 * Math.sin(t * 11) + 0.07 * Math.sin(t * 27);
-  for (const [e, o] of [
-    [dl, 0],
-    [dr, 400],
-  ]) {
-    e.style.setProperty("--lx", lx - o + "px");
-    e.style.setProperty("--ly", ly + "px");
-    e.style.setProperty("--fl", fl);
-  }
-  $("#ond").style.opacity = 1 - sp(0.03, 0.16);
-  $("#ond").style.visibility = a > 40 ? "hidden" : "";
-  const press = Math.sin(3.1416 * seg(t, 18.55, 18.95));
-  $("#db").style.transform =
-    `translateY(${press * 9}px) scale(${1 - press * 0.014})`;
-  $("#db").style.filter = `brightness(${1 + press * 0.15})`;
-  const e = out(seg(t, 15.1, 16));
-  $(".lg").style.transform = `translateX(${(1 - e) * -60}px)`;
-  $(".lg").style.opacity = e;
-  $("#dp").style.opacity = io(seg(t, 15.7, 16.4));
-  $("#dp").style.fontStretch = mix(80, 108, out(seg(t, 15.7, 16.9))) + "%";
-  const m = (v) => Math.max(0, v).toFixed(1) + "px";
-  $("#room").style.clipPath =
-    a < 0.3
-      ? "inset(100% 50% 0 50%)"
-      : `inset(${m(r.top)} ${m(1920 - r.right)} ${m(1080 - r.bottom)} ${m(r.left)})`;
 };
 
 /* ---- the real screens ---- */
@@ -938,6 +825,28 @@ const extras = () => {
     },
     { dy: 40 },
   );
+  const n0 = add("", "Artemis");
+  n0.style.cssText =
+    "left:0;right:0;top:550px;text-align:center;font-weight:670;font-size:170px;line-height:1.1;letter-spacing:-.04em";
+  custom(
+    n0,
+    14.9,
+    18.1,
+    (t) => {
+      n0.style.fontStretch = mix(72, 116, out((t - 14.9) / 1.3)) + "%";
+    },
+    { dy: 60 },
+  );
+  const l0 = add(
+    "",
+    tr(
+      "Vos portes coupe-feu, vérifiées une par une.",
+      "Your fire doors, checked one by one.",
+    ),
+  );
+  l0.style.cssText =
+    "left:0;right:0;top:762px;text-align:center;font-weight:600;font-size:62px;font-stretch:106%;letter-spacing:-.02em";
+  custom(l0, 15.4, 18.1, () => {}, { dy: 60 });
   const nm = add("", "Artemis");
   nm.style.cssText =
     "left:0;right:0;top:470px;text-align:center;font-weight:670;font-size:170px;line-height:1.1;letter-spacing:-.04em";
@@ -1034,7 +943,6 @@ const pointer = (t) => {
 
 window.seek = (t) => {
   points(t);
-  flames(t);
   doCaps(t);
   screens(t);
   pointer(t);
