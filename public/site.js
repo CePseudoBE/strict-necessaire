@@ -56,14 +56,14 @@
   /* ---------- the demo and its chapters ---------- */
   const film = $("#film"),
     figure = $(".film"),
-    END = 78.4;
+    END = 76.4;
   const chapters = [
     [tr("Le problème", "The problem"), 0],
-    [tr("La demande", "The request"), 20.4],
-    [tr("Les questions", "The questions"), 33.4],
-    [tr("Les verdicts", "The verdicts"), 38.2],
-    [tr("Le bordereau", "The schedule"), 57.6],
-    [tr("Le chiffrage, en cours", "Pricing, in progress"), 62.4],
+    [tr("La demande", "The request"), 18.4],
+    [tr("Les questions", "The questions"), 31.4],
+    [tr("Les verdicts", "The verdicts"), 36.2],
+    [tr("Le bordereau", "The schedule"), 55.6],
+    [tr("Le chiffrage, en cours", "Pricing, in progress"), 60.4],
   ];
   $("#chaps").innerHTML = chapters
     .map(([n]) => `<button type="button">${n}</button>`)
