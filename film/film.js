@@ -957,16 +957,24 @@ const extras = () => {
   l2.style.cssText =
     "left:0;right:0;top:680px;text-align:center;font-weight:600;font-size:62px;font-stretch:106%;letter-spacing:-.02em";
   custom(l2, 74.5, 99, () => {}, { dy: 60 });
-  const em = add("bar", "ibishev@artemis-tech.be");
-  em.style.cssText =
-    "left:460px;width:1000px;top:842px;height:124px;font-size:56px;box-shadow:0 2px 0 #ffb48a inset,0 -12px 0 -8px #a32c06 inset,0 30px 40px -22px #1a131099";
+  const em = add(
+    "plaque",
+    "<i></i><i></i><i></i><i></i><span>ibishev@artemis-tech.be</span>",
+  );
+  em.id = "pl";
   custom(
     em,
     75,
     99,
     (t) => {
-      const p = Math.sin(3.1416 * seg(t, 76.4, 76.8));
-      em.style.translate = `0 ${p * 7}px`;
+      em.style.setProperty(
+        "--px",
+        mix(-200, 1100, io(seg(t, 75.2, 78.2))) + "px",
+      );
+      em.style.setProperty("--py", "30px");
+      em.querySelectorAll("i").forEach((s) => {
+        s.style.rotate = 90 * io5(seg(t, 75.5, 76.5)) + "deg";
+      });
     },
     { dy: 80 },
   );

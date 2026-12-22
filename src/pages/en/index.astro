@@ -21,7 +21,7 @@ import Base from "../../layouts/Base.astro";
 
   <canvas id="fire" aria-hidden="true"></canvas>
 
-  <header class="top" data-tone="dark">
+  <header class="top" data-tone="pale">
     <a class="logo" href="#accueil" aria-label="Artemis, back to top">
       <svg aria-hidden="true">
         <use href="#mark" />
@@ -50,86 +50,60 @@ import Base from "../../layouts/Base.astro";
   </header>
 
   <main>
-    <!-- 1. The closed door, then the room behind it -->
-    <section
-      class="stage"
-      id="accueil"
-      data-tone="dark"
-      aria-label="Home and demo"
-    >
-      <div class="pin">
-        <div class="room" id="demo">
-          <div class="roomin">
-            <h2>From email to schedule, in 1&nbsp;min&nbsp;19.</h2>
-            <figure class="film">
-              <video
-                id="film"
-                src="/artemis-demo-en.mp4"
-                poster="/artemis-demo-en.jpg"
-                muted
-                playsinline
-                preload="metadata"
-                width="1920"
-                height="1080"
-                aria-label="Artemis demo, no sound"
-              ></video>
-              <button
-                class="play"
-                id="play"
-                type="button"
-                aria-label="Play the demo"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path class="i-play" d="M6 3.5v17l15-8.5z" />
-                  <path class="i-pause" d="M5 4h5v16H5zM14 4h5v16h-5z" />
-                </svg>
-              </button>
-              <button
-                class="full"
-                id="full"
-                type="button"
-                aria-label="Full screen"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  />
-                </svg>
-              </button>
-            </figure>
-            <div
-              class="chaps"
-              id="chaps"
-              role="group"
-              aria-label="Go to a step of the demo"
-            ></div>
-            <p class="small">
-              No sound. Made-up example: site, approvals and products are
-              invented.
-            </p>
-          </div>
-        </div>
-
-        <div class="doorway" id="door">
-          <div class="lf l"></div>
-          <div class="lf r"></div>
-          <div class="frame"></div>
-          <div class="ondoor">
-            <h1>Your fire doors, checked one&nbsp;by&nbsp;one.</h1>
-            <p>
-              Artemis reads the specification, compares every door with the
-              approvals and prepares the schedule. Your estimators review and
-              decide.
-            </p>
-            <button class="push" id="push" type="button">
-              <span>Watch the demo</span>
-              <small>1&nbsp;min&nbsp;19</small>
-            </button>
-          </div>
-        </div>
+    <!-- 1. The title and the film -->
+    <section class="open" id="demo" data-tone="pale" aria-label="Home and demo">
+      <div class="wrap" id="accueil">
+        <h1>Your fire doors, checked one&nbsp;by&nbsp;one.</h1>
+        <p>
+          Artemis reads the specification, compares every door with the
+          approvals and prepares the schedule. Your estimators review and
+          decide.
+        </p>
+      </div>
+      <div class="roomin">
+        <figure class="film">
+          <video
+            id="film"
+            src="/artemis-demo-en.mp4"
+            poster="/artemis-demo-en.jpg"
+            muted
+            playsinline
+            preload="metadata"
+            width="1920"
+            height="1080"
+            aria-label="Artemis demo, no sound"
+          ></video>
+          <button
+            class="play"
+            id="play"
+            type="button"
+            aria-label="Play the demo"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="i-play" d="M6 3.5v17l15-8.5z" />
+              <path class="i-pause" d="M5 4h5v16H5zM14 4h5v16h-5z" />
+            </svg>
+          </button>
+          <button class="full" id="full" type="button" aria-label="Full screen">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+            </svg>
+          </button>
+        </figure>
+        <div
+          class="chaps"
+          id="chaps"
+          role="group"
+          aria-label="Go to a step of the demo"
+        ></div>
+        <p class="small">
+          No sound. Made-up example: site, approvals and products are invented.
+        </p>
       </div>
     </section>
 
@@ -391,18 +365,23 @@ import Base from "../../layouts/Base.astro";
       aria-hidden="true"
     ></canvas>
 
-    <!-- 7. The door again, closed, and the fire around it -->
-    <section class="end" id="contact" data-tone="dark">
-      <div class="door2" id="door2">
+    <!-- 7. The address, above the embers -->
+    <section class="fin" id="contact" data-tone="dark">
+      <canvas id="embers" aria-hidden="true"></canvas>
+      <div class="wrap say">
         <h2>Show us one&nbsp;of&nbsp;your&nbsp;projects.</h2>
         <p>
           Tell us in three lines how your estimators handle fire doors. We
           reply, and we come and see.
         </p>
-        <a class="push" href="mailto:ibishev@artemis-tech.be">
+        <a class="plaque" href="mailto:ibishev@artemis-tech.be">
+          <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
           <span>ibishev@artemis-tech.be</span>
         </a>
-        <button class="copy" id="copy" type="button">
+        <button class="copy" type="button">
           Copy the address
         </button>
       </div>
@@ -442,5 +421,6 @@ import Base from "../../layouts/Base.astro";
     </form>
   </dialog>
   <script is:inline src="/fire.js"></script>
+  <script is:inline src="/embers.js"></script>
   <script is:inline src="/site.js"></script>
 </Base>

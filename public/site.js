@@ -11,70 +11,7 @@
   };
   const span = (p, a, b) => ease((p - a) / (b - a));
 
-  /* ---------- the door opens as the page scrolls, and lets the visitor through ---------- */
-  const stage = $(".stage"),
-    pin = $(".pin"),
-    door = $("#door"),
-    room = $("#demo"),
-    text = $(".ondoor"),
-    [left, right] = $$(".lf");
-  let box = null,
-    progress = 0;
   const fire = Fire($("#fire"));
-  const measure = () => {
-    door.style.transform = "none";
-    const r = door.getBoundingClientRect(),
-      p = pin.getBoundingClientRect();
-    box = {
-      x: r.left,
-      y: r.top - p.top,
-      w: r.width,
-      h: r.height,
-      W: p.width,
-      H: p.height,
-    };
-  };
-  let rect = null;
-  const open = () => {
-    if (still) return;
-    const top = stage.getBoundingClientRect().top;
-    const was = progress;
-    progress = clamp(-top / (stage.offsetHeight - pin.offsetHeight));
-    if (progress > was && progress > 0.06 && progress < 0.7)
-      fire?.gust((progress - was) * 45);
-    const { x, y, w, h, W, H } = box,
-      p = progress;
-    const cx = x + w / 2,
-      cy = y + h / 2,
-      max = Math.max(W / w, (2 * cy) / h) * 1.12;
-    const s = 1 + (max - 1) * Math.pow(span(p, 0.26, 0.92), 1.5),
-      a = 100 * span(p, 0.07, 0.62);
-    text.style.opacity = 1 - span(p, 0.02, 0.17);
-    text.style.visibility = p > 0.17 ? "hidden" : "";
-    left.style.transform = `rotateY(${a}deg)`;
-    right.style.transform = `rotateY(${-a}deg)`;
-    left.style.filter = right.style.filter = a
-      ? `brightness(${1 + a / 70})`
-      : "";
-    door.style.transform = `scale(${s})`;
-    door.style.visibility = p > 0.97 ? "hidden" : "";
-    rect = {
-      left: cx - (w * s) / 2,
-      right: cx + (w * s) / 2,
-      top: cy - (h * s) / 2,
-      bottom: cy + (h * s) / 2,
-    };
-    const m = (v) => Math.max(0, v).toFixed(1) + "px";
-    room.style.clipPath =
-      a < 0.3
-        ? "inset(100% 50% 0 50%)"
-        : p > 0.97
-          ? "none"
-          : `inset(${m(rect.top)} ${m(W - rect.right)} ${m(H - rect.bottom)} ${m(rect.left)})`;
-    room.inert = p < 0.8;
-    rect.top += top > 0 ? top : Math.min(0, top + stage.offsetHeight - H);
-    rect.bottom += Math.min(0, top + stage.offsetHeight - H);
-  };
 
   let gliding = 0;
   const glide = (y, ms) => {
@@ -96,22 +33,6 @@
   };
   for (const e of ["wheel", "touchstart", "keydown"])
     addEventListener(e, () => gliding++, { passive: true });
-  const demoY = () =>
-    still
-      ? room.getBoundingClientRect().top + scrollY
-      : stage.offsetTop + stage.offsetHeight - pin.offsetHeight;
-  $("#push").addEventListener("click", (e) => {
-    const b = e.currentTarget;
-    b.classList.add("down");
-    setTimeout(
-      () => {
-        b.classList.remove("down");
-        glide(demoY(), 2600);
-        if (still) film.play().catch(() => {});
-      },
-      still ? 0 : 170,
-    );
-  });
   $$('a[href^="#"]').forEach((a) =>
     a.addEventListener("click", (e) => {
       const id = a.getAttribute("href"),
@@ -120,15 +41,13 @@
       e.preventDefault();
       gliding++;
       const y =
-        id === "#demo"
-          ? demoY()
-          : id === "#accueil"
-            ? 0
-            : id === "#contact"
-              ? el.offsetTop + el.offsetHeight - innerHeight
-              : el.getBoundingClientRect().top +
-                scrollY -
-                (id === "#couches" || id === "#equipe" ? 100 : 0);
+        id === "#demo" || id === "#accueil"
+          ? 0
+          : id === "#contact"
+            ? el.offsetTop + el.offsetHeight - innerHeight
+            : el.getBoundingClientRect().top +
+              scrollY -
+              (id === "#couches" || id === "#equipe" ? 100 : 0);
       glide(y, 900 + Math.min(900, Math.abs(y - scrollY) / 5));
       if (a.className === "skip") $("#play").focus({ preventScroll: true });
     }),
@@ -205,7 +124,7 @@
   const filmWatch = () => {
     if (still || asked) return;
     const r = figure.getBoundingClientRect(),
-      here = progress > 0.93 && r.bottom > innerHeight * 0.35;
+      here = r.top < innerHeight * 0.62 && r.bottom > innerHeight * 0.35;
     if (here && film.paused && !film.ended) play();
     else if (!here && !film.paused) film.pause();
   };
@@ -666,42 +585,28 @@ ${part("jeu", `<rect class="sh" x="${X}" y="${B}" width="${2 * w}" height="7"/><
   };
 
   /* ---------- contact, legal ---------- */
-  $("#copy").addEventListener("click", async (e) => {
-    const b = e.currentTarget;
-    try {
-      await navigator.clipboard.writeText("ibishev@artemis-tech.be");
-      b.textContent = tr("Adresse copiée", "Address copied");
-    } catch {
-      const s = getSelection(),
-        r = document.createRange();
-      r.selectNodeContents($(".end .push span"));
-      s.removeAllRanges();
-      s.addRange(r);
-      b.textContent = tr("Adresse sélectionnée", "Address selected");
-    }
-    setTimeout(() => {
-      b.textContent = tr("Copier l'adresse", "Copy the address");
-    }, 2400);
-  });
+  $$(".copy").forEach((b) =>
+    b.addEventListener("click", async (e) => {
+      try {
+        await navigator.clipboard.writeText("ibishev@artemis-tech.be");
+        b.textContent = tr("Adresse copiée", "Address copied");
+      } catch {
+        const s = getSelection(),
+          r = document.createRange();
+        r.selectNodeContents(b.parentNode.querySelector(".plaque span"));
+        s.removeAllRanges();
+        s.addRange(r);
+        b.textContent = tr("Adresse sélectionnée", "Address selected");
+      }
+      setTimeout(() => {
+        b.textContent = tr("Copier l'adresse", "Copy the address");
+      }, 2400);
+    }),
+  );
   $("#legalb").addEventListener("click", () => $("#legal").showModal());
 
   /* ---------- the pointer ---------- */
   let lastP = null;
-  const light = (x, y) => {
-    if (progress < 0.3)
-      for (const [el, off] of [
-        [left, 0],
-        [right, box.w / 2],
-      ]) {
-        el.style.setProperty("--lx", x - box.x - off + "px");
-        el.style.setProperty("--ly", y - box.y + "px");
-      }
-    const r = end.getBoundingClientRect();
-    if (r.top < innerHeight) {
-      end.style.setProperty("--lx", x - r.left - end.clientLeft + "px");
-      end.style.setProperty("--ly", y - r.top - end.clientTop + "px");
-    }
-  };
   addEventListener(
     "pointermove",
     (e) => {
@@ -709,7 +614,6 @@ ${part("jeu", `<rect class="sh" x="${X}" y="${B}" width="${2 * w}" height="7"/><
         y = e.clientY;
       if (lastP) fire?.pointer(x, y, x - lastP[0], y - lastP[1], true);
       lastP = pointer = [x, y];
-      if (e.pointerType === "mouse") light(x, y);
       if (e.pointerType === "mouse")
         for (const s of pales) {
           const r = s.getBoundingClientRect();
@@ -718,6 +622,13 @@ ${part("jeu", `<rect class="sh" x="${X}" y="${B}" width="${2 * w}" height="7"/><
             s.style.setProperty("--my", y - r.top + "px");
           }
         }
+      for (const p of plaques) {
+        const r = p.getBoundingClientRect();
+        if (r.width && r.top < innerHeight) {
+          p.style.setProperty("--px", x - r.left + "px");
+          p.style.setProperty("--py", y - r.top + "px");
+        }
+      }
       ryT = -46 + (x / innerWidth - 0.5) * 34;
       rxT = 6 - (y / innerHeight - 0.5) * 18;
     },
@@ -726,21 +637,23 @@ ${part("jeu", `<rect class="sh" x="${X}" y="${B}" width="${2 * w}" height="7"/><
   addEventListener("pointerup", (e) => {
     if (e.pointerType !== "mouse") {
       lastP = null;
+      pointer = [-999, -999];
       fire?.leave();
     }
   });
   document.documentElement.addEventListener("pointerleave", () => {
     lastP = null;
+    pointer = [-999, -999];
     fire?.leave();
   });
 
   /* ---------- one loop for everything, and only for what is on screen ---------- */
-  const pales = $$(".dots"),
+  const plaques = $$(".plaque"),
+    pales = $$(".dots"),
     head = $(".top"),
-    toned = $$("main>section,footer"),
+    toned = $$("main section,footer"),
     links = $$(".top nav a"),
-    end = $("#door2"),
-    dark = $$(".stage,.dark,.end");
+    dark = $$(".dark");
   const see = (el) => {
     const r = el.getBoundingClientRect();
     return r.top < innerHeight && r.bottom > 0;
@@ -753,64 +666,43 @@ ${part("jeu", `<rect class="sh" x="${X}" y="${B}" width="${2 * w}" height="7"/><
           return r.top <= y && r.bottom > y;
         }) ?? null;
     if (!s) return;
-    head.dataset.tone =
-      s === stage
-        ? (!still && rect && rect.top < 30 && rect.left < innerWidth * 0.05) ||
-          (still && scrollY > innerHeight * 0.9)
-          ? "pale"
-          : "dark"
-        : s.dataset.tone;
-    head.classList.toggle("bare", s === stage && head.dataset.tone === "pale");
+    head.dataset.tone = s.dataset.tone;
     const mid =
         toned.find(
           (el) => el.getBoundingClientRect().bottom > innerHeight * 0.4,
         ) ?? s,
-      id = mid === stage ? (progress > 0.8 ? "demo" : "") : mid.id;
+      id = mid.id;
     links.forEach((a) =>
       a.classList.toggle("on", a.getAttribute("href") === "#" + id),
     );
   };
   const aim = () => {
-    if (!fire) return;
-    if (see(stage) && progress < 0.97) {
-      fire.obstacle(still ? door.getBoundingClientRect() : rect);
-      Object.assign(fire.goal, {
-        src: 1,
-        edge: (innerWidth < 600 ? 1.45 : 1) * (1 - span(progress, 0.1, 0.4)),
-        dim: 1,
-        cold: 0.5,
-      });
-    } else if (see(end)) {
-      fire.obstacle(end.getBoundingClientRect());
-      Object.assign(fire.goal, {
-        src: 1,
-        edge: innerWidth < 600 ? 1.45 : 0.9,
-        dim: 1,
-        cold: 0.5,
-      });
-    } else {
-      fire.obstacle(null);
+    fire?.obstacle(null);
+    if (fire)
       Object.assign(fire.goal, { src: 0, edge: 0, dim: 0.62, cold: 0.6 });
-    }
+  };
+  const ground = $("#embers"),
+    floor = Embers(ground);
+  const drawEmbers = (ms) => {
+    if (see(ground)) floor.frame(ms, pointer[0] < -900 ? null : pointer);
   };
   const layout = () => {
-    measure();
     fire?.resize();
     sizeWall();
     sizeBands();
     drawWire();
-    open();
     drawWall(0);
+    floor.resize();
   };
   let before = 0,
     wasLit = true;
   const loop = (ms) => {
     const dt = Math.min(0.1, (ms - before) / 1000 || 0.016);
     before = ms;
-    open();
     header();
     filmWatch();
-    const lit = (see(stage) && progress < 0.97) || dark.slice(1).some(see);
+    drawEmbers(ms);
+    const lit = dark.some((el) => el.offsetHeight && see(el));
     if (fire && lit) {
       aim();
       if (!wasLit && !fire.goal.src) {
@@ -830,19 +722,11 @@ ${part("jeu", `<rect class="sh" x="${X}" y="${B}" width="${2 * w}" height="7"/><
     if (see(scene)) tickScene();
     if (see(glass)) drawGlass(ms / 1000);
     for (const b of bands) if (see(b.c)) drawBand(b, ms / 1000);
-    const fl = (
-      0.8 +
-      0.12 * Math.sin(ms * 0.009) +
-      0.08 * Math.sin(ms * 0.023 + 1)
-    ).toFixed(3);
-    door.style.setProperty("--fl", fl);
-    end.style.setProperty("--fl", fl);
     requestAnimationFrame(loop);
   };
   let wide = 0;
   addEventListener("resize", () => {
     if (innerWidth === wide && matchMedia("(pointer:coarse)").matches) {
-      measure();
       fire?.resize();
       return;
     }
@@ -861,11 +745,9 @@ ${part("jeu", `<rect class="sh" x="${X}" y="${B}" width="${2 * w}" height="7"/><
   layout();
   aim();
   fire?.snap();
-  fire?.warm(150);
+  fire?.warm(4);
   fire?.draw();
   document.fonts?.ready.then(() => {
-    measure();
-    open();
     drawWire();
   });
   new IntersectionObserver(
@@ -885,6 +767,7 @@ ${part("jeu", `<rect class="sh" x="${X}" y="${B}" width="${2 * w}" height="7"/><
       fire?.warm(1);
       fire?.draw();
       tickScene();
+      drawEmbers(0);
     };
     addEventListener("scroll", redraw, { passive: true });
     redraw();
