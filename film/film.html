@@ -30,6 +30,16 @@ mark{color:inherit;padding:3px 8px;margin-left:-8px;-webkit-box-decoration-break
 #tape{left:-60px;width:2050px;height:150px;background:repeating-linear-gradient(135deg,#1a1310 0 26px,#ff5a1f 26px 52px);}
 #tape div{position:absolute;left:0;right:0;top:20px;bottom:20px;background:var(--ember);color:#1a0a04;font-weight:690;font-stretch:114%;font-size:66px;letter-spacing:-.02em;white-space:nowrap;display:flex;align-items:center;overflow:hidden}
 #tape span{padding-right:110px}
+/* the address: a walnut door plate, screwed on, engraved; the light on it follows the pointer */
+.plaque{position:relative;display:grid;place-items:center;width:min(500px,100%);min-height:112px;padding:20px 40px;margin-top:10px;text-decoration:none;color:#f8e6cd;font-size:clamp(18px,2.2vw,27px);font-weight:620;font-stretch:108%;letter-spacing:.005em;border-radius:5px;overflow:hidden;isolation:isolate;
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='150'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .11' numOctaves='4' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 .13 0 0 0 0 .06 0 0 0 0 .03 2.6 0 0 0 -.95'/%3E%3C/filter%3E%3Crect width='600' height='150' filter='url(%23g)'/%3E%3C/svg%3E") center/600px 150px,linear-gradient(180deg,#8d5936,#744425 55%,#643a1f);box-shadow:0 1.5px 0 #d39a6a80 inset,0 -3px 0 #2c160a99 inset,0 0 0 1px #2c160a,0 3px 0 #3b2110,0 18px 30px -12px #000a;transition:transform .35s ease,box-shadow .35s}
+.plaque::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(230px at var(--px,24%) var(--py,-10%),#ffd9a852,transparent)}
+.plaque::after{content:"";position:absolute;inset:11px;border-radius:2px;box-shadow:0 0 0 1.5px #2c160a99,0 1.5px 0 1.5px #d9a57640;pointer-events:none}
+.plaque span{text-shadow:0 -1.5px 0 #2a1408,0 1px 0 #c98d5c55;overflow-wrap:anywhere;text-align:center}
+.plaque i{position:absolute;width:11px;height:11px;border-radius:50%;background:linear-gradient(var(--a,35deg),transparent 42%,#4a3310 42% 58%,transparent 58%),radial-gradient(circle at 35% 30%,#fbe3a4,#b98a35 60%,#7d5a1c);box-shadow:0 1px 2px #000a;top:20px;left:20px;transition:rotate .6s ease}
+.plaque i:nth-child(2){left:auto;right:20px;--a:110deg}.plaque i:nth-child(3){top:auto;bottom:20px;--a:75deg}.plaque i:nth-child(4){top:auto;left:auto;right:20px;bottom:20px;--a:20deg}
+.plaque:hover{transform:translateY(-2px)}.plaque:hover i{rotate:90deg}.plaque:active{transform:translateY(1px)}
+#pl.plaque{position:absolute;left:510px;top:835px;width:900px;height:170px;margin:0;border-radius:9px;font-size:56px;background-size:1080px 270px,auto;box-shadow:0 3px 0 #d39a6a80 inset,0 -5px 0 #2c160a99 inset,0 0 0 1.500px #2c160a,0 5px 0 #3b2110,0 34px 50px -24px #1a131099}#pl i{width:19px;height:19px;top:32px;left:32px;transition:none}#pl i:nth-child(2){left:auto;right:32px}#pl i:nth-child(3){top:auto;bottom:32px}#pl i:nth-child(4){top:auto;left:auto;right:32px;bottom:32px}#pl::after{inset:17px}
 .lab{font-size:36px;font-weight:600}
 text{font-family:Archivo}
 .wire{left:0;top:0;width:1920px;height:1080px;overflow:visible}

@@ -7,7 +7,7 @@ export const locales = {
       "Artemis lit le cahier des charges, compare chaque porte coupe-feu aux PV et prépare le bordereau. Vos deviseurs relisent et décident.",
     ogLocale: "fr_BE",
     ogImageAlt:
-      "Une porte coupe-feu fermée au milieu de flammes faites de points, avec sa barre antipanique orange.",
+      "Le titre du site au-dessus d'un sol de braises fait de points.",
     city: "Bruxelles",
   },
   en: {
@@ -18,7 +18,7 @@ export const locales = {
       "Artemis reads the specification, compares every fire door with the approvals and prepares the schedule. Your estimators review and decide.",
     ogLocale: "en_GB",
     ogImageAlt:
-      "A closed fire door among flames made of points, with its orange panic bar.",
+      "The title of the site above a ground of embers made of points.",
     city: "Brussels",
   },
 };
