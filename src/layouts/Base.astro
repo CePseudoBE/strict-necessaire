@@ -1,71 +1,49 @@
 ---
-import { Font, getImage } from "astro:assets";
-import { getAbsoluteLocaleUrl } from "astro:i18n";
-import "../styles/tokens.css";
-import iconSource from "../assets/img/icone.png";
-import ogSource from "../assets/img/og.png";
-import { translations, ui } from "../i18n/ui";
+import { locales, type Locale } from "../site";
 
 interface Props {
+  locale: Locale;
   title?: string;
   noindex?: boolean;
 }
 
-const locale = Astro.currentLocale === "en" ? "en" : "fr";
-const t = translations(locale);
-const { title = t.meta.title, noindex = false } = Astro.props;
-const locales = Object.keys(ui);
-const canonical = getAbsoluteLocaleUrl(locale);
-const home = getAbsoluteLocaleUrl("fr");
+const { locale, noindex = false } = Astro.props;
+const t = locales[locale];
+const { title = t.title } = Astro.props;
 const absolute = (path: string) => new URL(path, Astro.site).href;
+const home = absolute("/");
 
-const og = await getImage({
-  src: ogSource,
-  format: "jpg",
-  width: 1200,
-  height: 630,
-  background: "#e3c7a8",
-});
-const icon = await getImage({ src: iconSource, width: 64, format: "png" });
-const touchIcon = await getImage({
-  src: iconSource,
-  width: 180,
-  format: "png",
-  background: "#16100d",
-});
-
-const profiles: Record<string, string[]> = {
-  "Ilias Ibishev": ["https://www.linkedin.com/in/ilias-ibishev-3b4424388/"],
-};
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Organization",
       "@id": `${home}#organisation`,
-      name: "Le Strict Nécessaire",
+      name: "Artemis",
       url: home,
-      logo: absolute(touchIcon.src),
+      logo: absolute("/favicon.svg"),
       email: "ibishev@artemis-tech.be",
-      description: t.meta.description,
+      description: t.description,
       address: {
         "@type": "PostalAddress",
-        addressLocality: t.meta.city,
+        addressLocality: t.city,
         addressCountry: "BE",
       },
-      founder: t.duo.people.map((person) => ({
-        "@type": "Person",
-        name: person.name,
-        jobTitle: person.role,
-        sameAs: profiles[person.name],
-      })),
+      founder: [
+        {
+          "@type": "Person",
+          name: "Ilias Ibishev",
+          sameAs: ["https://www.linkedin.com/in/ilias-ibishev-3b4424388/"],
+        },
+        { "@type": "Person", name: "Axel Hoffmann" },
+      ],
     },
     {
       "@type": "WebSite",
       "@id": `${home}#site`,
       url: home,
-      name: "Le Strict Nécessaire",
-      inLanguage: locales,
+      name: "Artemis",
+      inLanguage: Object.keys(locales),
       publisher: { "@id": `${home}#organisation` },
     },
   ],
@@ -78,47 +56,40 @@ const structuredData = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-    <meta name="description" content={t.meta.description} />
+    <meta name="description" content={t.description} />
     {noindex ? (
       <meta name="robots" content="noindex" />
     ) : (
       <>
-        <link rel="canonical" href={canonical} />
-        {locales.map((code) => (
-          <link
-            rel="alternate"
-            hreflang={code}
-            href={getAbsoluteLocaleUrl(code)}
-          />
+        <link rel="canonical" href={absolute(t.path)} />
+        {Object.entries(locales).map(([lang, l]) => (
+          <link rel="alternate" hreflang={lang} href={absolute(l.path)} />
         ))}
         <link rel="alternate" hreflang="x-default" href={home} />
       </>
     )}
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Le Strict Nécessaire" />
-    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Artemis" />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content={t.meta.description} />
-    <meta property="og:locale" content={t.meta.locale} />
-    <meta
-      property="og:locale:alternate"
-      content={translations(locale === "fr" ? "en" : "fr").meta.locale}
-    />
-    <meta property="og:image" content={absolute(og.src)} />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:url" content={absolute(t.path)} />
+    <meta property="og:locale" content={t.ogLocale} />
+    <meta property="og:image" content={absolute(`/partage-${locale}.jpg`)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={t.meta.ogImageAlt} />
+    <meta property="og:image:alt" content={t.ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#16100d" />
-    <link rel="icon" type="image/png" href={icon.src} />
-    <link rel="apple-touch-icon" href={touchIcon.src} />
-    <link rel="sitemap" href={new URL("sitemap.xml", home).href} />
-    <Font cssVariable="--font-display" preload />
-    <Font cssVariable="--font-body" />
-    <Font cssVariable="--font-mono" />
-    <script is:inline>
-      document.documentElement.classList.add("js");
-    </script>
+    <meta name="theme-color" content="#080504" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href={absolute("/sitemap.xml")} />
+    <link
+      rel="preload"
+      href="/archivo.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/style.css" />
     <script
       is:inline
       type="application/ld+json"
@@ -126,125 +97,6 @@ const structuredData = {
     />
   </head>
   <body>
-    <a class="skip-link" href="#content">
-      {t.skipLink}
-    </a>
     <slot />
   </body>
 </html>
-
-<style is:global>
-  * {
-    box-sizing: border-box;
-    min-width: 0;
-  }
-  html {
-    scroll-padding-top: 24px;
-  }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font: 17px/1.6 var(--body);
-    overflow-x: clip;
-    -webkit-font-smoothing: antialiased;
-  }
-  a {
-    color: inherit;
-  }
-  img {
-    max-width: 100%;
-    display: block;
-  }
-  :focus-visible {
-    outline: 2px solid var(--wood2);
-    outline-offset: 3px;
-  }
-  /* main only takes focus as the skip-link target, it is not a control */
-  main:focus-visible {
-    outline: none;
-  }
-  h1,
-  h2,
-  h3 {
-    font-family: var(--display);
-    margin: 0;
-    line-height: 1.02;
-    text-wrap: balance;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-  }
-  h1 {
-    font-size: clamp(3rem, 6.6vw, 6rem);
-  }
-  h2 {
-    font-size: clamp(2.4rem, 5.4vw, 4rem);
-  }
-  h3 {
-    font-size: 1.4rem;
-    font-weight: 600;
-    line-height: 1.15;
-  }
-  p {
-    margin: 0;
-    max-width: 62ch;
-  }
-  button {
-    font: inherit;
-    color: inherit;
-    cursor: pointer;
-  }
-  .wrap {
-    width: min(1220px, 100% - 2 * clamp(16px, 4vw, 56px));
-    margin-inline: auto;
-  }
-  .lbl {
-    font-family: var(--display);
-    font-weight: 600;
-    font-size: 1.1rem;
-    color: var(--wood2);
-  }
-  .sec {
-    padding-top: clamp(96px, 12vw, 170px);
-  }
-  .head {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    margin-bottom: clamp(36px, 5vw, 60px);
-    max-width: 820px;
-  }
-  .head p:not(.lbl) {
-    font-size: 1.14rem;
-    color: var(--muted);
-  }
-  .skip-link {
-    position: absolute;
-    top: -80px;
-    left: 16px;
-    z-index: 1001;
-    padding: 10px 14px;
-    background: var(--ink);
-    color: var(--bg);
-  }
-  .skip-link:focus {
-    top: 16px;
-  }
-  .site-foot {
-    padding: 22px 0 40px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 24px;
-    justify-content: space-between;
-    color: var(--muted);
-    font-size: 0.9rem;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation: none !important;
-      transition: none !important;
-    }
-  }
-</style>

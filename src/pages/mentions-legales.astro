@@ -1,9 +1,31 @@
 ---
 import Base from "../layouts/Base.astro";
-import Legal from "../components/Legal.astro";
-import { ui } from "../i18n/ui";
 ---
 
-<Base title={`${ui.fr.legal.title} · Le Strict Nécessaire`} noindex>
-  <Legal />
+<Base locale="fr" title="Mentions légales et confidentialité · Artemis" noindex>
+  <main class="plain">
+    <h1>Mentions légales et confidentialité</h1>
+    <h2>Qui édite ce site</h2>
+    <p>
+      Ce site est édité par Axel Hoffmann et Ilias Ibishev, à Bruxelles. Il n'y
+      a pas encore de société. Contact : ibishev@artemis-tech.be
+    </p>
+    <h2>Vos données sur ce site</h2>
+    <p>
+      Ce site ne dépose aucun cookie et ne contient ni formulaire ni outil de
+      mesure d'audience. Si vous nous écrivez, votre message sert uniquement à
+      vous répondre.
+    </p>
+    <h2>Vos documents dans Artemis</h2>
+    <p>
+      Vos fichiers restent stockés chez vous. Seul le contenu à analyser est
+      envoyé au modèle d'IA, et il ne sert pas à entraîner des modèles.
+    </p>
+
+    <p>
+      <a class="leaf" href="/">
+        <span>Retour à l'accueil</span>
+      </a>
+    </p>
+  </main>
 </Base>

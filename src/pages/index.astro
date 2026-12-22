@@ -1,36 +1,446 @@
 ---
 import Base from "../layouts/Base.astro";
-import Header from "../components/Header.astro";
-import Hero from "../components/Hero.astro";
-import Refus from "../components/Refus.astro";
-import Artemis from "../components/Artemis.astro";
-import Demo from "../components/Demo.astro";
-import Duo from "../components/Duo.astro";
-import Contact from "../components/Contact.astro";
-import { getRelativeLocaleUrl } from "astro:i18n";
-import { translations } from "../i18n/ui";
-
-const t = translations(Astro.currentLocale);
-const locale = Astro.currentLocale === "en" ? "en" : "fr";
-const legalUrl = getRelativeLocaleUrl(
-  locale,
-  locale === "en" ? "legal" : "mentions-legales",
-);
 ---
 
-<Base>
-  <Header />
-  <main id="content" tabindex="-1">
-    <Hero />
-    <Refus />
-    <Artemis />
-    <Demo />
-    <Duo />
-    <Contact />
+<Base locale="fr">
+  <a class="skip" href="#demo">
+    Aller à la démo
+  </a>
+
+  <svg width="0" height="0" style="display:none">
+    <symbol id="mark" viewBox="0 0 40 48">
+      <path d="M0 48V0h40v48h-7V7H7v41z" fill="currentColor" />
+      <path
+        d="M11 11h18v14H11zM11 33h18v15H11z"
+        fill="currentColor"
+        opacity=".28"
+      />
+      <path class="bar" d="M7 25h26v8H7z" fill="var(--bar,#ff5a1f)" />
+    </symbol>
+  </svg>
+
+  <canvas id="fire" aria-hidden="true"></canvas>
+
+  <header class="top" data-tone="dark">
+    <a class="logo" href="#accueil" aria-label="Artemis, retour en haut">
+      <svg aria-hidden="true">
+        <use href="#mark" />
+      </svg>
+      <span>Artemis</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#demo">Démo</a>
+      <a href="#controle">Le contrôle</a>
+      <a href="#temps">Le temps</a>
+      <a href="#couches">Garde-fous</a>
+      <a href="#equipe">Équipe</a>
+    </nav>
+    <a
+      class="lang"
+      href="/en/"
+      lang="en"
+      hreflang="en"
+      aria-label="English version"
+    >
+      EN
+    </a>
+    <a class="leaf" href="#contact">
+      <span>Nous écrire</span>
+    </a>
+  </header>
+
+  <main>
+    <!-- 1. The closed door, then the room behind it -->
+    <section
+      class="stage"
+      id="accueil"
+      data-tone="dark"
+      aria-label="Accueil et démo"
+    >
+      <div class="pin">
+        <div class="room" id="demo">
+          <div class="roomin">
+            <h2>Du mail du client au bordereau, en 1&nbsp;min&nbsp;19.</h2>
+            <figure class="film">
+              <video
+                id="film"
+                src="/artemis-demo.mp4"
+                poster="/artemis-demo.jpg"
+                muted
+                playsinline
+                preload="metadata"
+                width="1920"
+                height="1080"
+                aria-label="Démonstration d'Artemis, sans son"
+              ></video>
+              <button
+                class="play"
+                id="play"
+                type="button"
+                aria-label="Lire la démo"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path class="i-play" d="M6 3.5v17l15-8.5z" />
+                  <path class="i-pause" d="M5 4h5v16H5zM14 4h5v16h-5z" />
+                </svg>
+              </button>
+              <button
+                class="full"
+                id="full"
+                type="button"
+                aria-label="Plein écran"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  />
+                </svg>
+              </button>
+            </figure>
+            <div
+              class="chaps"
+              id="chaps"
+              role="group"
+              aria-label="Aller à une étape de la démo"
+            ></div>
+            <p class="small">
+              Sans son. Exemple fictif : chantier, PV et produits inventés.
+            </p>
+          </div>
+        </div>
+
+        <div class="doorway" id="door">
+          <div class="lf l"></div>
+          <div class="lf r"></div>
+          <div class="frame"></div>
+          <div class="ondoor">
+            <h1>
+              Vos portes <span class="nb">coupe-feu,</span> vérifiées
+              une&nbsp;par&nbsp;une.
+            </h1>
+            <p>
+              Artemis lit le cahier des charges, compare chaque porte aux PV et
+              prépare le bordereau. Vos deviseurs relisent et décident.
+            </p>
+            <button class="push" id="push" type="button">
+              <span>Voir la démo</span>
+              <small>1&nbsp;min&nbsp;19</small>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. One door: the request, the part, the page of the PV -->
+    <section class="pale dots" id="controle" data-tone="pale">
+      <div class="wrap">
+        <div class="intro">
+          <h2>Chaque exigence, face à la page du PV.</h2>
+          <p>
+            La porte double d'une cage d'escalier, demandée par un client.
+            Choisissez une exigence : Artemis montre la pièce, puis le passage
+            qui répond.
+          </p>
+        </div>
+        <div class="check" id="check">
+          <ul class="reqs" id="reqs"></ul>
+          <div class="plan">
+            <canvas id="glass" aria-hidden="true"></canvas>
+            <svg
+              id="plan"
+              viewBox="0 0 640 690"
+              role="img"
+              aria-label="Élévation d'une porte double coupe-feu de 89 + 89 sur 211 cm, avec deux vitrages, deux barres antipanique et deux ferme-portes"
+            ></svg>
+          </div>
+          <div class="pv" id="pv" aria-live="polite">
+            <div class="sheet">
+              <header>
+                <span>ATG 9114</span>
+                <span>
+                  page <b id="pvp"></b>
+                </span>
+              </header>
+              <i></i>
+              <i></i>
+              <i class="s"></i>
+              <p class="ref" id="pvr"></p>
+              <p class="quote">
+                <mark id="pvt"></mark>
+              </p>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i class="s"></i>
+              <footer id="pvv"></footer>
+            </div>
+          </div>
+          <svg class="wire" id="wire" aria-hidden="true">
+            <path />
+            <circle r="5" />
+          </svg>
+        </div>
+        <p class="small">Exemple fictif : chantier, PV et produits inventés.</p>
+      </div>
+    </section>
+    <canvas
+      class="half"
+      data-from="#f2f1ea"
+      data-to="#080504"
+      aria-hidden="true"
+    ></canvas>
+
+    <!-- 3. The time -->
+    <section class="dark" id="temps" data-tone="dark">
+      <div class="wrap time">
+        <div class="intro">
+          <h2>62&nbsp;portes, 52&nbsp;pages, 11&nbsp;minutes.</h2>
+          <p>
+            Un vrai dossier, analysé par Artemis. À la main, le même travail
+            prend une journée, parfois plusieurs.
+          </p>
+        </div>
+        <div class="clock">
+          <b>
+            <span id="min">11</span> min
+          </b>
+          <span>
+            <span id="cnt">62</span> portes analysées
+          </span>
+          <button class="leaf" id="again" type="button">
+            <span>Rejouer</span>
+          </button>
+        </div>
+        <canvas
+          id="wall"
+          role="img"
+          aria-label="Un mur de 62 portes, contrôlées l'une après l'autre"
+        ></canvas>
+        <div
+          class="scale"
+          role="img"
+          aria-label="À l'échelle : 11 minutes d'analyse sur une journée de travail de 8 heures"
+        >
+          <div class="day">
+            <i></i>
+          </div>
+          <div class="lab">
+            <span>11 min avec Artemis</span>
+            <span>Une journée de 8 h, à la même échelle</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. The safeguards, as the layers of a fire door -->
+    <section class="dark" id="couches" data-tone="dark">
+      <div class="wrap layers">
+        <div class="intro">
+          <h2>Quatre couches entre l'IA et votre offre.</h2>
+          <p>
+            Une porte coupe-feu tient parce qu'elle est faite de plusieurs
+            couches. Artemis aussi.
+          </p>
+        </div>
+        <div class="scene" id="scene" aria-hidden="true">
+          <div class="stack">
+            <i class="p1"></i>
+            <i class="p2"></i>
+            <i class="p3"></i>
+            <i class="p4"></i>
+          </div>
+        </div>
+        <ul class="lay" id="lay">
+          <li tabindex="0">
+            <h3>Il cite ses sources</h3>
+            <p>Chaque conclusion renvoie au paragraphe et à la page du PV.</p>
+          </li>
+          <li tabindex="0">
+            <h3>Il se recontrôle</h3>
+            <p>
+              L'outil vérifie lui-même que la page citée contient bien le
+              passage annoncé.
+            </p>
+          </li>
+          <li tabindex="0">
+            <h3>Il demande</h3>
+            <p>
+              Quand un point ne se tranche pas seul, il pose une question courte
+              à votre spécialiste au lieu de deviner.
+            </p>
+          </li>
+          <li tabindex="0">
+            <h3>Votre deviseur décide</h3>
+            <p>
+              Il relit, corrige et garde le dernier mot avant tout envoi au
+              client.
+            </p>
+          </li>
+        </ul>
+        <p class="data">
+          <b>Vos documents.</b> Vos fichiers restent stockés chez vous. Seul le
+          contenu à analyser est envoyé au modèle d'IA, et il ne sert pas à
+          entraîner des modèles.
+        </p>
+      </div>
+    </section>
+    <canvas
+      class="half"
+      data-from="#080504"
+      data-to="#f2f1ea"
+      aria-hidden="true"
+    ></canvas>
+
+    <!-- 5. What changes, two leaves -->
+    <section class="pale dots" id="gains" data-tone="pale">
+      <div class="wrap">
+        <h2>Ce que ça change dans votre équipe.</h2>
+        <div class="leaves">
+          <article>
+            <h3>Pour vous, qui dirigez</h3>
+            <dl>
+              <dt>Plus d'offres envoyées</dt>
+              <dd>
+                Faute de temps, une partie des demandes n'est jamais chiffrée.
+                Avec la vérification préparée, vous en traitez davantage.
+              </dd>
+              <dt>Vos experts récupèrent des heures</dt>
+              <dd>
+                Le temps de vos profils les plus chers passe de la lecture de PV
+                à la décision et à la relation client.
+              </dd>
+              <dt>Une réponse défendable</dt>
+              <dd>
+                On sait pourquoi on a dit oui ou non, et on peut le montrer.
+              </dd>
+            </dl>
+          </article>
+          <article>
+            <h3>Pour vos deviseurs</h3>
+            <dl>
+              <dt>Fini la relecture ligne par ligne</dt>
+              <dd>
+                L'outil repère les exigences dans le mail et les pièces, et les
+                compare aux PV choisis.
+              </dd>
+              <dt>Seulement les questions utiles</dt>
+              <dd>
+                Quelques-unes, courtes, là où leur jugement compte vraiment.
+              </dd>
+              <dt>Le rapport et le bordereau sont prêts</dt>
+              <dd>
+                Ils relisent et corrigent au lieu de partir d'une page blanche.
+              </dd>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Who, and how it starts -->
+    <section class="pale dots" id="equipe" data-tone="pale">
+      <div class="wrap team">
+        <h2>Deux ingénieurs. Vous parlez directement à ceux qui codent.</h2>
+        <div class="who">
+          <div>
+            <h3>Ilias Ibishev</h3>
+            <p>
+              Intelligence artificielle. Il conçoit la partie IA et la garde là
+              où elle est vraiment utile.
+            </p>
+          </div>
+          <div>
+            <h3>Axel Hoffmann</h3>
+            <p>
+              Backend et infrastructure. Il fait en sorte que l'outil tourne,
+              tienne la charge et que vos fichiers restent chez vous.
+            </p>
+          </div>
+        </div>
+        <ol class="start" id="start">
+          <li>
+            <div class="dr" aria-hidden="true">
+              <i></i>
+            </div>
+            <h3>On vient voir</h3>
+            <p>Une visite pour comprendre la tâche, sur vos vrais documents.</p>
+          </li>
+          <li>
+            <div class="dr" aria-hidden="true">
+              <i></i>
+            </div>
+            <h3>Un premier outil</h3>
+            <p>Construit sur un de vos cas réels, pas sur une maquette.</p>
+          </li>
+          <li>
+            <div class="dr" aria-hidden="true">
+              <i></i>
+            </div>
+            <h3>Vous jugez sur pièces</h3>
+            <p>Vous gardez l'outil si le temps gagné se voit.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <canvas
+      class="half"
+      data-from="#f2f1ea"
+      data-to="#080504"
+      aria-hidden="true"
+    ></canvas>
+
+    <!-- 7. The door again, closed, and the fire around it -->
+    <section class="end" id="contact" data-tone="dark">
+      <div class="door2" id="door2">
+        <h2>Montrez-nous un&nbsp;de&nbsp;vos&nbsp;dossiers.</h2>
+        <p>
+          Dites-nous en trois lignes comment vos deviseurs traitent les portes
+          coupe-feu. On vous répond, et on vient voir.
+        </p>
+        <a class="push" href="mailto:ibishev@artemis-tech.be">
+          <span>ibishev@artemis-tech.be</span>
+        </a>
+        <button class="copy" id="copy" type="button">
+          Copier l'adresse
+        </button>
+      </div>
+    </section>
   </main>
-  <footer class="wrap site-foot">
-    <span>{t.footer}</span>
-    <a href={legalUrl}>{t.legal.link}</a>
+
+  <footer data-tone="dark">
+    <span>Artemis, conçu par Axel Hoffmann et Ilias Ibishev à Bruxelles</span>
+    <button type="button" id="legalb">
+      Mentions légales et confidentialité
+    </button>
   </footer>
-  <script src="../scripts/site.ts"></script>
+
+  <dialog id="legal" aria-labelledby="lt">
+    <h2 id="lt">Mentions légales et confidentialité</h2>
+    <h3>Qui édite ce site</h3>
+    <p>
+      Ce site est édité par Axel Hoffmann et Ilias Ibishev, à Bruxelles. Il n'y
+      a pas encore de société. Contact : ibishev@artemis-tech.be
+    </p>
+    <h3>Vos données sur ce site</h3>
+    <p>
+      Ce site ne dépose aucun cookie et ne contient ni formulaire ni outil de
+      mesure d'audience. Si vous nous écrivez, votre message sert uniquement à
+      vous répondre.
+    </p>
+    <h3>Vos documents dans Artemis</h3>
+    <p>
+      Vos fichiers restent stockés chez vous. Seul le contenu à analyser est
+      envoyé au modèle d'IA, et il ne sert pas à entraîner des modèles.
+    </p>
+    <form method="dialog">
+      <button class="leaf">
+        <span>Fermer</span>
+      </button>
+    </form>
+  </dialog>
+  <script is:inline src="/fire.js"></script>
+  <script is:inline src="/site.js"></script>
 </Base>

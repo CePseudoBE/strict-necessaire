@@ -1,0 +1,42 @@
+<!doctype html><meta charset="utf-8"><title>film</title><style>
+@font-face{font-family:Archivo;src:url(archivo.woff2);font-weight:100 900;font-stretch:62% 125%}
+:root{--ink:#1a1310;--soft:#5d534c;--ember:#ff5a1f;--pale:#f2f1ea;--ok:#1f7a45;--cmp:#a8560a}
+*{box-sizing:border-box;margin:0}body{width:1920px;height:1080px;overflow:hidden;background:var(--pale);color:var(--ink);font:500 30px/1.4 Archivo;position:relative}
+canvas,.a{position:absolute}#pts{left:0;top:0}#fire{left:0;top:0;width:1920px;height:1080px}
+.cap{left:110px;top:84px;font-weight:660;font-size:92px;line-height:1.06;letter-spacing:-.03em;white-space:nowrap}
+.cap>div{overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}.cap span{display:block;transform-origin:0 50%}
+.pan{overflow:hidden;box-shadow:0 0 0 1.5px #1a131022,0 50px 90px -45px #1a131077;background:#fff}.pan img{position:absolute;display:block}
+#note{right:110px;top:36px;font-size:24px;color:var(--soft)}
+#door{left:560px;bottom:0;width:800px;height:930px;perspective:1700px}
+.lf{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;background:repeating-linear-gradient(90deg,#ffffff07 0 1px,transparent 1px 11px),linear-gradient(90deg,#1b130f,#0b0706 70%)}
+.lf.l{left:0;transform-origin:0 50%;box-shadow:-1px 0 #2b1d16 inset}.lf.r{right:0;transform-origin:100% 50%;background:repeating-linear-gradient(90deg,#ffffff07 0 1px,transparent 1px 11px),linear-gradient(270deg,#1b130f,#0b0706 70%)}
+.lf::before,.lf::after{content:"";position:absolute;inset:0}
+.lf::before{background:radial-gradient(480px at var(--lx) var(--ly),#ff7a3d33,transparent),linear-gradient(90deg,#ff5a1f47,#ff5a1f0d 28%,transparent 60%);opacity:var(--fl)}
+.lf.r::before{background:radial-gradient(480px at var(--lx) var(--ly),#ff7a3d33,transparent),linear-gradient(270deg,#ff5a1f47,#ff5a1f0d 28%,transparent 60%)}
+.lf::after{background:repeating-linear-gradient(90deg,#ffb07a80 0 1.500px,transparent 1.500px 11px);-webkit-mask:radial-gradient(320px at var(--lx) var(--ly),#000,transparent)}
+.frame{position:absolute;inset:-18px -18px 0;border:18px solid #1b130f;border-bottom:0;box-shadow:0 0 0 1px #ff7a3d50,0 0 60px #ff5a1f40}
+#ond{position:absolute;inset:0;color:var(--pale)}#ond .lg{position:absolute;left:64px;top:120px;display:flex;gap:34px;align-items:center;font-weight:670;font-size:118px;font-stretch:114%;letter-spacing:-.035em}
+#ond .lg svg{width:100px;height:120px}#ond p{position:absolute;left:64px;top:300px;font-size:55px;font-weight:600;line-height:1.14;font-stretch:108%;letter-spacing:-.02em;color:#e4dbd1}
+.bar{position:absolute;background:linear-gradient(#ff7a3d,#ff5a1f 45%,#dd4210);box-shadow:0 2px 0 #ffb48a inset,0 -12px 0 -8px #a32c06 inset,0 22px 34px -10px #000;display:grid;place-items:center;color:#1a0a04;font-weight:680;font-stretch:110%}
+.bar::before,.bar::after{content:"";position:absolute;top:-13px;bottom:-13px;width:26px;background:#2a1d17}.bar::before{left:-8px}.bar::after{right:-8px}
+#room{inset:0;background:var(--pale)}
+#cur{width:62px;height:62px;filter:drop-shadow(0 6px 8px #0005)}#rip{border:5px solid var(--ember);border-radius:50%}
+.sheet{background:#fff;padding:44px 50px;width:760px;height:640px;box-shadow:0 0 0 1.5px #1a131022,12px 12px 0 -1px #fbfaf6,12px 12px 0 1px #1a131022,24px 24px 0 -1px #fbfaf6,24px 24px 0 1px #1a131022,50px 70px 90px -50px #1a131066;transform-origin:50% 0}
+.sheet .h{display:flex;justify-content:space-between;align-items:baseline;color:var(--soft);border-bottom:4px solid var(--ink);padding-bottom:16px;margin-bottom:34px;font-size:32px}.sheet .h b{font-size:64px;line-height:1;color:var(--ink);font-stretch:114%;font-weight:680;letter-spacing:-.03em}
+.sheet i{display:block;height:11px;background:#1a131014;margin-bottom:19px}.sheet .rf{font-weight:660;font-size:34px;margin-top:26px}.sheet .q{font-size:41px;line-height:1.42;margin:8px 0 30px}
+mark{color:inherit;padding:3px 8px;margin-left:-8px;-webkit-box-decoration-break:clone}
+.vd{position:absolute;left:50px;bottom:36px;font-size:46px;font-weight:680;font-stretch:112%;display:flex;gap:18px;align-items:center}.vd svg{width:44px;height:53px}
+.rq{font-size:38px;font-weight:640;line-height:1.2}
+#tape{left:-60px;width:2050px;height:150px;background:repeating-linear-gradient(135deg,#1a1310 0 26px,#ff5a1f 26px 52px);}
+#tape div{position:absolute;left:0;right:0;top:20px;bottom:20px;background:var(--ember);color:#1a0a04;font-weight:690;font-stretch:114%;font-size:66px;letter-spacing:-.02em;white-space:nowrap;display:flex;align-items:center;overflow:hidden}
+#tape span{padding-right:110px}
+.lab{font-size:36px;font-weight:600}
+text{font-family:Archivo}
+.wire{left:0;top:0;width:1920px;height:1080px;overflow:visible}
+</style><body>
+<canvas id="pts" width="1920" height="1080"></canvas><canvas id="fire"></canvas>
+<div class="a" id="room"></div>
+<div class="a" id="door"><div class="lf l"></div><div class="lf r"></div><div class="frame"></div><div id="ond"><div class="lg"><svg viewBox="0 0 40 48"><path d="M0 48V0h40v48h-7V7H7v41z" fill="#f2f1ea"/><path d="M11 11h18v14H11zM11 33h18v15H11z" fill="#f2f1ea" opacity=".28"/><path d="M7 25h26v8H7z" fill="#ff5a1f"/></svg>Artemis</div><p id="dp"></p><div class="bar" id="db" style="left:0;right:0;top:560px;height:112px"></div></div></div>
+<div id="ui"></div><div id="caps"></div><div class="a" id="note"></div>
+<div class="a" id="rip"></div><svg class="a" id="cur" viewBox="0 0 24 24"><path d="M4 2l16 11-7 1.500L9 21z" fill="#1a1310" stroke="#fff" stroke-width="1.600"/></svg>
+<script src="fire.js"></script><script src="film.js"></script>
